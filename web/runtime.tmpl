@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><script src="{{cookiecutter.cdn}}pythons.js" type="module" id="site" data-python="python3.12" data-os="snd,gui" defer>#<!--
+import asyncio, platform, zipfile, embed, sys
+from pathlib import Path
+
+async def custom_site():
+    try:
+        root = Path('/data/data/frost')
+        root.mkdir(exist_ok=True, parents=True)
+        async with platform.fopen("games.zip", "rb") as archive:
+            with zipfile.ZipFile(archive) as files:
+                files.extractall(str(root))
+        folder = root / 'assets'
+        platform.run_main(PyConfig, loaderhome=folder, loadermain=None)
+        while embed.counter() < 0:
+            await asyncio.sleep(.1)
+        await TopLevel_async_handler.start_toplevel(platform.shell, console=False)
+        main = folder / 'main.py'
+        __import__(__name__).__file__ = main
+        await shell.source(main, callback=lambda pkg: None)
+    except Exception as exc:
+        sys.print_exception(exc)
+        platform.window.parent.frostFail(str(exc))
+
+asyncio.run(custom_site())
+# --></script><head>
+<meta charset="utf-8"><title>Frost Arcade engine</title>
+<script>if(window.parent===window)location.replace('./');</script>
+<script>
+window.config={xtermjs:0,_sdl2:'canvas',user_canvas:1,user_canvas_managed:1,
+  gui_divider:1,ume_block:0,can_close:0,archive:'frost',gui_debug:0,cdn:'{{cookiecutter.cdn}}',
+  autorun:0,PYBUILD:'3.12',fb_ar:2,fb_width:'1000',fb_height:'500'};
+</script>
+<style>body{margin:0;overflow:hidden;background:#111731}#canvas{display:block;width:100vw!important;height:100vh!important;border:none}</style>
+</head><body>
+<canvas id="canvas" width="1000" height="500"></canvas><canvas hidden id="canvas3d"></canvas>
+<div hidden id="transfer"><span id="status"></span><progress id="progress"></progress></div>
+<div hidden id="infobox"></div><div hidden id="html"></div><div hidden id="pyconsole"><div id="terminal"></div></div>
+</body></html>
