@@ -8,6 +8,14 @@ Wispvale needs WebGL 2. Its field guide explains movement, spells and quests. Pr
 
 [Golden Empires](https://github.com/ANG-KUNG-TANG/Golden-Empire) runs from its own live deployment inside the player. The campaign artwork comes from its apps/web/public/assets/art/dynasties.webp. Use the fullscreen button while the frame has keyboard focus. Select **Open directly** to access existing standalone saves or if embedding is blocked. Some browsers separate embedded storage from standalone saves. The automated player test substitutes a fixture for the remote game.
 
+## Wispvale · The Last Post of Cloudkeep
+
+Tap the quest card or press J to open your journal. Guide (R) points to the next objective. Cast Bloom (Q) by each crystal and return to the Starwell. Existing players who earned flight can begin directly with the lost couriers.
+
+In the long dusk, fly within seven metres of a courier and cast Bloom. Echo the highlighted spells using the spell buttons or Q, E and R. Stay within ten metres. Each rescued bird follows you. Return to Briar Meadow for six timed counters against the Bellkeeper. A failed challenge can be retried with Bloom without losing completed rescues.
+
+Choose Twin Bloom to gather charms within nine metres or Swift Flight for faster travel. Open the journal to replay the duel and change the ending. Restart adventure in the field guide erases the whole journey.
+
 ## Publish on Vercel
 
 The existing project serves the checked-in public directory. Test the branch preview, then merge into main to publish using the linked GitHub integration. Keep the static preset (Other), empty build command and public output directory. Keep public/games.zip compressed.
