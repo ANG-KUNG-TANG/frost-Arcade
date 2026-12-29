@@ -46,11 +46,18 @@ def check_library(browser, url):
             page.locator(".launch").nth(i).click()
         page.evaluate("window.framesSeen=0")
         page.click("#go")
-        page.wait_for_function("framesSeen>4")
+        sky_stack = page.inner_text("#title") == "Sky Stack"
+        # An early drop can legitimately end Sky Stack and stop frame reports.
+        page.wait_for_function("framesSeen>10" if sky_stack else "framesSeen>4")
         page.keyboard.down("ArrowRight")
         page.locator("#input").click(position={"x":355,"y":105})
         page.keyboard.up("ArrowRight")
-        page.wait_for_function("framesSeen>10")
+        if sky_stack:
+            page.wait_for_function("score === 1 || mode === 'end'")
+            if page.evaluate("mode") == "end":
+                assert page.inner_text("#heading") == "Round over"
+        else:
+            page.wait_for_function("framesSeen>10")
         assert page.evaluate("index") == i
         print("OK", i+1, page.inner_text("#title"))
         if i==0:
