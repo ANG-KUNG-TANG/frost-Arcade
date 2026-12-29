@@ -20,6 +20,8 @@ def check_library(browser, url):
     errors = []
     page.on("pageerror", lambda err: errors.append(str(err)))
     page.goto(url, wait_until="domcontentloaded")
+    assert page.locator("#wispvale").get_attribute("href") == "wispvale.html"
+    page.click("#arcade")
     assert page.locator(".card").count() == 30
     page.locator(".love").first.click()
     page.click("#saved")
@@ -52,6 +54,10 @@ def check_library(browser, url):
         assert page.evaluate("index") == i
         print("OK", i+1, page.inner_text("#title"))
         if i==0:
+            page.click("#expand")
+            page.wait_for_selector("#expand[aria-pressed=true]")
+            page.click("#expand")
+            page.wait_for_selector("#expand[aria-pressed=false]")
             page.keyboard.press("p")
             assert page.evaluate("mode")=="pause"
             page.click("#go")
@@ -70,6 +76,8 @@ def check_library(browser, url):
 def check_touch(browser, url):
     page = browser.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
     page.goto(url,wait_until="domcontentloaded")
+    assert page.locator("#wispvale").get_attribute("href") == "wispvale.html"
+    page.click("#arcade")
     for width in (320,390,768):
         page.set_viewport_size({"width":width,"height":844})
         assert page.evaluate("document.body.scrollWidth") <= width
