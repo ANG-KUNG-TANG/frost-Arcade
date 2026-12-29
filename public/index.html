@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GameHub · Frost Arcade &amp; Wispvale</title>
+<title>GameHub · Frost Arcade, Wispvale &amp; Golden Empires</title>
 <link rel="icon" href="icon.png">
 <script defer src="scene.js"></script>
 <style>
@@ -11,25 +11,29 @@
 @font-face{font-family:Space;font-weight:700;src:url(fonts/SpaceGrotesk_700Bold.ttf)}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 45%,#152548,transparent 55%),radial-gradient(ellipse at 85% 50%,#251f39,transparent 52%),#080d1a;color:#f7faff;font:16px Space,sans-serif}
-header,main{width:min(1120px,91%);margin:auto}
+header,main{width:min(1260px,91%);margin:auto}
 header,footer,.action,.brand{display:flex;align-items:center;gap:10px}
 header{height:82px;border-bottom:1px solid #ffffff1a;justify-content:space-between;color:#adb8ce;font-size:14px}
 .brand{font-size:26px;letter-spacing:-1px;color:white}
 .brand img{width:42px;image-rendering:pixelated}
 h1{font-size:clamp(38px,5vw,66px);line-height:1.05;letter-spacing:-.055em;text-align:center;margin:clamp(34px,7vh,90px) 0 clamp(28px,5vh,60px)}
-nav{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 a{--accent:#7af7d7;background:#101a2d;border:1px solid #ffffff26;border-radius:24px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
 #wispvale{--accent:#ffd495;background:#1b1a2b}
 a:is(:hover,:focus-visible){transform:translateY(-5px);border-color:var(--accent)}
-figure{margin:0;position:relative;height:clamp(215px,32vh,330px)}
+figure{margin:0;position:relative;aspect-ratio:1.78}
 figure>*{width:100%;height:100%;object-fit:cover}
 canvas{image-rendering:pixelated;object-position:85% center}
-section{padding:26px 30px 30px}
+section{padding:22px 6% 24px}
 small{font-size:12px;font-weight:bold;letter-spacing:2px;color:var(--accent)}
-h2{font-size:clamp(32px,3vw,46px);letter-spacing:-.045em;margin:5px 0 20px}
+h2{font-size:clamp(26px,2.6vw,38px);letter-spacing:-.045em;margin:5px 0 20px}
 .action{font-weight:bold;color:#0b1020;background:var(--accent);padding:15px 20px;border-radius:12px;justify-content:space-between}
 footer{color:#afbcd5;font-size:14px;margin:32px auto;padding-bottom:20px;justify-content:center}
-@media(max-width:740px){
+#empire{--accent:#ffaf80;background:#281c20}
+#empire img{object-position:center 35%}
+@media(max-width:1100px){small{font-size:10px;letter-spacing:1px}}
+@media(max-width:860px){
+figure{aspect-ratio:auto}
 header{height:64px;font-size:11px}.brand{font-size:20px}.brand img{width:30px}
 nav{grid-template-columns:1fr;gap:16px}figure{height:clamp(130px,37vw,245px)}section{padding:16px 20px}h2{margin:1px 0 12px}.action{padding:11px 15px}footer{font-size:12px}
 h1{margin:25px 0}a{border-radius:18px}}
@@ -37,7 +41,7 @@ h1{margin:25px 0}a{border-radius:18px}}
 </style>
 </head>
 <body>
-<header><strong class="brand"><img src="icon.png" alt="">GameHub</strong><span>Single player &nbsp; · &nbsp; 31 games</span></header>
+<header><strong class="brand"><img src="icon.png" alt="">GameHub</strong><span>Single player &nbsp; · &nbsp; 32 games</span></header>
 <main>
 <h1>Choose your mode</h1>
 <nav aria-label="Game modes">
@@ -51,7 +55,12 @@ h1{margin:25px 0}a{border-radius:18px}}
 <section><small>OPEN WORLD &nbsp; / &nbsp; 3D ADVENTURE</small><h2>Wispvale</h2>
 <div class="action">Enter world <span aria-hidden="true">→</span></div></section>
 </a>
+<a href="empire.html" id="empire">
+<figure><img src="art/dynasties.webp" alt=""></figure>
+<section><small>STRATEGY &nbsp; / &nbsp; TURN-BASED</small><h2>Golden Empires</h2>
+<div class="action">Play campaign <span aria-hidden="true">→</span></div></section>
+</a>
 </nav>
-<footer><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>Choose fullscreen in either game mode</footer>
+<footer><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>Choose fullscreen in any game mode</footer>
 </main>
 </body></html>

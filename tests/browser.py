@@ -21,6 +21,18 @@ def check_library(browser, url):
     page.on("pageerror", lambda err: errors.append(str(err)))
     page.goto(url, wait_until="domcontentloaded")
     assert page.locator("#wispvale").get_attribute("href") == "wispvale.html"
+    # Test the player independently of the external campaign server.
+    campaign = "https://golden-empire-strategy.vercel.app/"
+    page.route(campaign, lambda route: route.fulfill(content_type="text/html", body="<main>Campaign</main>"))
+    assert page.locator("nav a").count() == 3
+    page.click("#empire")
+    assert page.frame_locator("iframe").locator("main").inner_text() == "Campaign"
+    assert page.locator("#direct").get_attribute("href") == campaign
+    page.click("#expand")
+    page.wait_for_selector("#expand[aria-pressed=true]")
+    page.click("#expand")
+    page.wait_for_selector("#expand[aria-pressed=false]")
+    page.click('header a[href="./"]')
     page.click("#arcade")
     assert page.locator(".card").count() == 30
     page.locator(".love").first.click()
