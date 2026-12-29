@@ -102,8 +102,14 @@ def check_touch(browser, url):
     page.goto(url,wait_until="domcontentloaded")
     assert page.locator("#wispvale").get_attribute("href") == "wispvale.html"
     page.click("#arcade")
+    page.wait_for_url("**/arcade.html", wait_until="domcontentloaded")
+    page.locator(".launch").first.wait_for()
+    page.evaluate("document.fonts.ready")
     for width in (320,390,768):
         page.set_viewport_size({"width":width,"height":844})
+        # Chromium may deliver the mobile viewport resize on the following frame.
+        page.wait_for_function("""w => matchMedia('(width: '+w+'px)').matches &&
+            document.body.scrollWidth <= w""", arg=width, timeout=3000)
         assert page.evaluate("document.body.scrollWidth") <= width
     page.set_viewport_size({"width":390,"height":844})
     page.locator(".launch").nth(5).tap()
