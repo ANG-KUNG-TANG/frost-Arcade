@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Golden Empires · GameHub</title>
+<link rel="icon" href="icon.png">
+<script defer src="fullscreen.js"></script>
+<style>
+@font-face{font-family:Space;src:url(fonts/SpaceGrotesk_700Bold.ttf)}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#101414;color:white;font:16px Space,system-ui}
+header{display:flex;align-items:center;gap:8px;background:#101727;padding:6px 12px}
+a,button{font:inherit;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#ffd59a;padding:0 10px;min-height:40px;border:0;border-radius:8px;background:#232c3f;cursor:pointer}
+a:hover,button:hover{background:#374560}
+#direct{margin-left:auto}
+iframe{width:100%;border:0;flex:1;min-height:0}
+@media(max-width:580px),(max-height:510px){header{font-size:13px;padding:3px 6px}span{display:none}}
+</style>
+</head>
+<body>
+<header>
+<a href="./">← GameHub</a>
+<span>Golden Empires</span>
+<a id="direct" href="https://golden-empire-strategy.vercel.app/" target="_blank" rel="noopener">Open directly ↗</a>
+<button id="expand" aria-label="Fullscreen"></button>
+</header>
+<iframe title="Golden Empires · Chronicles of Myanmar" src="https://golden-empire-strategy.vercel.app/" allowfullscreen></iframe>
+</body>
+</html>

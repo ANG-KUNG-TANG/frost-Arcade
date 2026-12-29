@@ -1,10 +1,12 @@
 # GameHub
 
-Choose **Frost Arcade** to browse 30 mini-games or **Wispvale** to explore a 3D world. Only the selected mode loads its engine.
+Choose **Frost Arcade** to browse 30 mini-games, **Wispvale** to explore a 3D world, or **Golden Empires** for turn-based strategy campaigns. Only the selected mode loads its engine.
 
 Use the fullscreen icon or Shift+F while playing. If the browser blocks fullscreen, the game uses the available window. Select the GameHub logo in the arcade or the home icon in Wispvale to return.
 
 Wispvale needs WebGL 2. Its field guide explains movement, spells and quests. Progress, arcade favorites and scores are local to the browser and site address. Saves from a standalone file or preview URL do not automatically transfer to production.
+
+[Golden Empires](https://github.com/ANG-KUNG-TANG/Golden-Empire) runs from its own live deployment inside the player. The campaign artwork comes from its apps/web/public/assets/art/dynasties.webp. Use the fullscreen button while the frame has keyboard focus. Select **Open directly** to access existing standalone saves or if embedding is blocked. Some browsers separate embedded storage from standalone saves. The automated player test substitutes a fixture for the remote game.
 
 ## Publish on Vercel
 
