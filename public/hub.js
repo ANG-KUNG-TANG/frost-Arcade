@@ -101,7 +101,7 @@ function list() {
     : query
       ? "Search results"
       : selected === "All"
-        ? "All games"
+        ? "Frost Arcade"
         : selected + " games";
   $("count").textContent = profile.favorites.length;
   $("saved").setAttribute("aria-pressed", favoritesOnly);
@@ -405,13 +405,14 @@ function closeGame() {
   clearTimeout(engineTimeout);
   mode = "closed";
   release();
+  playerScreen.exit();
   dialog.close();
   list();
 }
 $("back").onclick = closeGame;
 dialog.oncancel = (e) => {
   e.preventDefault();
-  closeGame();
+  if (playerScreen.active()) playerScreen.exit(); else closeGame();
 };
 $("pause").onclick = pauseRound;
 $("retry").onclick = () => play(true);

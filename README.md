@@ -1,18 +1,14 @@
-# Frost Arcade · Web v1
+# GameHub
 
-One browser hub for 30 single-player games. Start with Snow Clash or Frost Kick. Pick a genre, search by title or tap a heart to collect favorites. Surprise me chooses from all 30 games.
+Choose **Frost Arcade** to browse 30 mini-games or **Wispvale** to explore a 3D world. Only the selected mode loads its engine.
+
+Use the fullscreen icon or Shift+F while playing. If the browser blocks fullscreen, the game uses the available window. Select the GameHub logo in the arcade or the home icon in Wispvale to return.
+
+Wispvale needs WebGL 2. Its field guide explains movement, spells and quests. Progress, arcade favorites and scores are local to the browser and site address. Saves from a standalone file or preview URL do not automatically transfer to production.
 
 ## Publish on Vercel
 
-The deployable site is already built. Keep the full contents of the public folder together.
-
-1. Extract FrostArcade-Web-v1.zip. Open the extracted FrostArcade-Web folder.
-2. Put its contents in your GitHub repository. At the repository root you should see vercel.json beside public, game and web. Keep public/games.zip compressed. Uploading only the outer ZIP will not publish the site.
-3. In Vercel choose Add New → Project and import that repository. Use the directory containing vercel.json as the Root Directory.
-4. Select Other for the framework. Leave the build command empty and use public as the output directory. The included vercel.json sets these defaults. No environment variables or database are needed.
-5. Deploy. Open the resulting HTTPS URL and play a round of Snow Clash. Reload to check saved favorites.
-
-If you push to a repository with an existing website, use a separate project or configure the arcade subfolder as its own Vercel root. No cloud project, account connection or deployment is included here.
+The existing project serves the checked-in public directory. Test the branch preview, then merge into main to publish using the linked GitHub integration. Keep the static preset (Other), empty build command and public output directory. Keep public/games.zip compressed.
 
 ## Preview locally on macOS
 
@@ -24,7 +20,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory public
 
 Open [the local site](http://127.0.0.1:8000/). Press Control+C in Terminal to stop it. Opening index.html directly as a file will not run the game engine.
 
-## Play
+## Play Frost Arcade
 
 - The first game may take a few seconds to load. Players need a modern browser with WebAssembly and access to the Pygbag runtime at pygame-web.github.io. The library and game files are part of the site. The web version needs an internet connection.
 - Use the controls listed below each game. Esc returns to the hub, P pauses, R restarts and M toggles sound. On touchscreens use the field and the control buttons. Rotate a phone sideways for a larger field. In Mine Garden, use Flag to switch between marking and revealing.
