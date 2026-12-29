@@ -1,66 +1,311 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GameHub · Frost Arcade, Wispvale &amp; Golden Empires</title>
-<link rel="icon" href="icon.png">
-<script defer src="scene.js"></script>
-<style>
-@font-face{font-family:Space;src:url(fonts/SpaceGrotesk_400Regular.ttf)}
-@font-face{font-family:Space;font-weight:700;src:url(fonts/SpaceGrotesk_700Bold.ttf)}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 45%,#152548,transparent 55%),radial-gradient(ellipse at 85% 50%,#251f39,transparent 52%),#080d1a;color:#f7faff;font:16px Space,sans-serif}
-header,main{width:min(1260px,91%);margin:auto}
-header,footer,.action,.brand{display:flex;align-items:center;gap:10px}
-header{height:82px;border-bottom:1px solid #ffffff1a;justify-content:space-between;color:#adb8ce;font-size:14px}
-.brand{font-size:26px;letter-spacing:-1px;color:white}
-.brand img{width:42px;image-rendering:pixelated}
-h1{font-size:clamp(38px,5vw,66px);line-height:1.05;letter-spacing:-.055em;text-align:center;margin:clamp(34px,7vh,90px) 0 clamp(28px,5vh,60px)}
-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-a{--accent:#7af7d7;background:#101a2d;border:1px solid #ffffff26;border-radius:24px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
-#wispvale{--accent:#ffd495;background:#1b1a2b}
-a:is(:hover,:focus-visible){transform:translateY(-5px);border-color:var(--accent)}
-figure{margin:0;position:relative;aspect-ratio:1.78}
-figure>*{width:100%;height:100%;object-fit:cover}
-canvas{image-rendering:pixelated;object-position:85% center}
-section{padding:22px 6% 24px}
-small{font-size:12px;font-weight:bold;letter-spacing:2px;color:var(--accent)}
-h2{font-size:clamp(26px,2.6vw,38px);letter-spacing:-.045em;margin:5px 0 20px}
-.action{font-weight:bold;color:#0b1020;background:var(--accent);padding:15px 20px;border-radius:12px;justify-content:space-between}
-footer{color:#afbcd5;font-size:14px;margin:32px auto;padding-bottom:20px;justify-content:center}
-#empire{--accent:#ffaf80;background:#281c20}
-#empire img{object-position:center 35%}
-@media(max-width:1100px){small{font-size:10px;letter-spacing:1px}}
-@media(max-width:860px){
-figure{aspect-ratio:auto}
-header{height:64px;font-size:11px}.brand{font-size:20px}.brand img{width:30px}
-nav{grid-template-columns:1fr;gap:16px}figure{height:clamp(130px,37vw,245px)}section{padding:16px 20px}h2{margin:1px 0 12px}.action{padding:11px 15px}footer{font-size:12px}
-h1{margin:25px 0}a{border-radius:18px}}
-@media(prefers-reduced-motion:reduce){a{transition:none}}
-</style>
-</head>
-<body>
-<header><strong class="brand"><img src="icon.png" alt="">GameHub</strong><span>Single player &nbsp; · &nbsp; 32 games</span></header>
-<main>
-<h1>Choose your mode</h1>
-<nav aria-label="Game modes">
-<a href="arcade.html" id="arcade">
-<figure><canvas id="alps" width="600" height="146" aria-hidden="true"></canvas></figure>
-<section><small>ARCADE &nbsp; / &nbsp; 30 MINI-GAMES</small><h2>Frost Arcade</h2>
-<div class="action">Browse games <span aria-hidden="true">→</span></div></section>
-</a>
-<a href="wispvale.html" id="wispvale">
-<figure><img src="art/valley.webp" alt=""></figure>
-<section><small>OPEN WORLD &nbsp; / &nbsp; 3D ADVENTURE</small><h2>Wispvale</h2>
-<div class="action">Enter world <span aria-hidden="true">→</span></div></section>
-</a>
-<a href="empire.html" id="empire">
-<figure><img src="art/dynasties.webp" alt=""></figure>
-<section><small>STRATEGY &nbsp; / &nbsp; TURN-BASED</small><h2>Golden Empires</h2>
-<div class="action">Play campaign <span aria-hidden="true">→</span></div></section>
-</a>
-</nav>
-<footer><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>Choose fullscreen in any game mode</footer>
-</main>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>GameHub · Three worlds</title>
+    <link rel="icon" href="icon.png" />
+    <style>
+      @font-face {
+        font-family: Space;
+        src: url(fonts/SpaceGrotesk_400Regular.ttf);
+      }
+      @font-face {
+        font-family: Space;
+        font-weight: 700;
+        src: url(fonts/SpaceGrotesk_700Bold.ttf);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: auto;
+        background: radial-gradient(ellipse at top, #202b42, #090e19 74%);
+        color: #f6f8ff;
+        font:
+          16px Space,
+          sans-serif;
+        min-height: 100vh;
+        width: min(92%, 1260px);
+      }
+      header,
+      section,
+      nav,
+      button,
+      a,
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      header {
+        padding: 22px 0;
+        justify-content: space-between;
+        color: #bac4d8;
+      }
+      strong {
+        font-size: 25px;
+        letter-spacing: -1px;
+        color: white;
+      }
+      header img {
+        width: 40px;
+        image-rendering: pixelated;
+      }
+      section {
+        position: relative;
+        isolation: isolate;
+        border-radius: 26px;
+        overflow: hidden;
+        background: #122036;
+        min-height: clamp(380px, 54vh, 640px);
+        padding: 5%;
+        box-shadow: 0 20px 65px #0004;
+      }
+      #art,
+      section:before {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+        object-fit: cover;
+        object-position: 65% 55%;
+      }
+      section:before {
+        content: "";
+        z-index: -1;
+        background:
+          linear-gradient(90deg, #070e1dfc, #0d1525d9 27%, #0c162500 76%),
+          linear-gradient(0deg, #07132277, transparent);
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(46px, 6vw, 86px);
+        letter-spacing: -0.066em;
+        line-height: 1;
+        margin: 16px 0;
+      }
+      p {
+        max-width: 365px;
+        line-height: 1.55;
+        font-size: 18px;
+        color: #e0e7f7;
+        text-shadow: 0 1px 6px #000;
+      }
+      small {
+        font: bold 12px Space;
+        color: var(--tone, #9df2da);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+      button,
+      a {
+        cursor: pointer;
+        border: 0;
+        color: inherit;
+        text-decoration: none;
+        font: bold 16px Space;
+        border-radius: 14px;
+        background: #19243b;
+        padding: 14px 20px;
+      }
+      #play {
+        background: var(--tone);
+        color: #111b28;
+      }
+      section .row {
+        margin-top: 28px;
+      }
+      button:hover,
+      a:hover {
+        filter: brightness(1.19);
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid white;
+      }
+      .row h2 {
+        flex: 1;
+        font-size: 23px;
+      }
+      .heading {
+        margin: 30px 0 16px;
+      }
+      .heading button {
+        padding: 7px 15px;
+        font-size: 20px;
+      }
+      nav {
+        align-items: stretch;
+        padding-bottom: 30px;
+      }
+      nav a {
+        flex: 1;
+        padding: 10px;
+        border: 1px solid #ffffff16;
+        transition: 0.2s;
+      }
+      nav img {
+        width: 34%;
+        aspect-ratio: 1.45;
+        object-fit: cover;
+        border-radius: 9px;
+      }
+      nav a[aria-current] {
+        border-color: var(--tone);
+        background: #22334b;
+      }
+      nav span {
+        display: block;
+        font: 14px Space;
+        color: #c0cde1;
+        margin-top: 5px;
+      }
+      @media (max-width: 800px) {
+        nav {
+          flex-direction: column;
+        }
+        nav img {
+          width: 94px;
+        }
+        header {
+          font-size: 13px;
+        }
+        section {
+          align-items: end;
+          padding: 24px;
+          min-height: 405px;
+        }
+        section:before {
+          background: linear-gradient(
+            0deg,
+            #080f1ff7 8%,
+            #0a1228aa 45%,
+            transparent 90%
+          );
+        }
+        p {
+          font-size: 16px;
+        }
+        h1 {
+          font-size: 41px;
+        }
+        section .row {
+          margin-top: 18px;
+        }
+        button,
+        a {
+          padding: 12px;
+        }
+        header strong {
+          font-size: 21px;
+        }
+        .heading {
+          margin-top: 18px;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        @keyframes drift {
+          from {
+            transform: scale(1.05);
+            opacity: 0.6;
+          }
+        }
+        #art {
+          animation: drift 0.65s;
+        }
+        nav a:hover {
+          transform: translateY(-3px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong class="row"><img src="icon.png" alt="" />GameHub</strong>32 games
+      · Single player
+    </header>
+    <section>
+      <img id="art" alt="" src="art/valley.webp" />
+      <div aria-live="polite">
+        <small id="tag"></small>
+        <h1></h1>
+        <p></p>
+        <div class="row">
+          <a id="play" href="wispvale.html">▶︎ Play now</a
+          ><button id="random">Surprise me</button>
+        </div>
+      </div>
+    </section>
+    <div class="row heading">
+      <h2>Choose a world</h2>
+      <button id="prev" aria-label="Previous world">←</button
+      ><button id="next" aria-label="Next world">→</button>
+    </div>
+    <nav aria-label="Games">
+      <a id="wispvale" href="wispvale.html"
+        ><img src="art/valley.webp" alt="" />
+        <div>Wispvale<span>Open world · 3D</span></div></a
+      >
+      <a id="arcade" href="arcade.html"
+        ><img src="art/0.png" alt="" />
+        <div>Frost Arcade<span>30 mini-games</span></div></a
+      >
+      <a id="empire" href="empire.html"
+        ><img src="art/dynasties.webp" alt="" />
+        <div>Golden Empires<span>Turn-based strategy</span></div></a
+      >
+    </nav>
+    <script>
+      const cards = [...document.querySelectorAll("nav a")],
+        slides = [
+          [
+            "New chapter · Fantasy adventure",
+            "A fox dreams beneath a silent bell. Recover three lost sounds and decide how the valley remembers the storm.",
+            "#ffdc93",
+          ],
+          [
+            "Arcade · 30 games",
+            "Dodge a volley of snowballs, stack a tower or defend the goal. Find a favorite and chase your best score.",
+            "#8df7da",
+          ],
+          [
+            "Chronicles of Myanmar",
+            "Take command of a kingdom. Rally your generals, protect supply lines and lead your army across the river.",
+            "#ffc28f",
+          ],
+        ];
+      let current = 0;
+      function show(i) {
+        current = (i + 3) % 3;
+        const a = cards[current],
+          [title, desc, color] = slides[current];
+        cards.forEach((c) => c.removeAttribute("aria-current"));
+        a.setAttribute("aria-current", "true");
+        document.body.style.setProperty("--tone", color);
+        document.querySelector("h1").textContent =
+          a.querySelector("div").firstChild.textContent.trim();
+        document.querySelector("p").textContent = desc;
+        document.querySelector("#tag").textContent = title;
+        document.querySelector("#play").href = a.href;
+        const art = document.querySelector("#art");
+        art.src = a.querySelector("img").src;
+        art.replaceWith(art.cloneNode());
+      }
+      cards.forEach((a, i) => {
+        a.onmouseenter = () => show(i);
+        a.onfocus = () => show(i);
+      });
+      document.querySelector("#prev").onclick = () => show(current - 1);
+      document.querySelector("#next").onclick = () => show(current + 1);
+      document.querySelector("#random").onclick = () =>
+        show(current + 1 + Math.floor(Math.random() * 2));
+      show(0);
+    </script>
+  </body>
+</html>
