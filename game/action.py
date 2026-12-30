@@ -66,7 +66,7 @@ class SnowClash(Game):
             live = [b for b in self.bots if not b[2]]
             if live:
                 src = choose(live)[0].copy()
-                self.shots.append((src, unit(self.p - src) * (210 + self.score * 6), False))
+                self.shots.append((src, unit(self.p - src) * (210 + 30 * self.stage + self.score * 6), False))
             self.volley = max(0.46, 1.02 - self.score * 0.045)
         for shot in self.shots[:]:
             pos, vel, mine = shot
@@ -184,7 +184,7 @@ class FrostKick(Game):
                     self.foes.remove(b)
                     self.point(1, (b[0], y))
             elif state < 2:
-                b[0] += sign * (88 if not state else 39) * d
+                b[0] += sign * (88 + self.stage * 16 if not state else 39) * d
                 if not 26 < b[0] < 974:
                     b[2] *= -1
                 if self.p.distance_to((x, y)) < 33:
@@ -226,7 +226,7 @@ class StarPatrol(Game):
         self.cool -= d
         if self.spawn <= 0:
             self.enemies.append(
-                [V(rand(72, 928), -10), rand(80, 120) + self.score * 2, random.random() * 6]
+                [V(rand(72, 928), -10), rand(80, 120) + self.stage * 20 + self.score * 2, random.random() * 6]
             )
             self.spawn = max(0.45, 1.03 - self.t * 0.012)
         if (pg.K_SPACE in k.held or k.hold or k.action) and self.cool <= 0:
@@ -278,7 +278,7 @@ class DriftBelt(Game):
         self.a = -pi / 2
         self.rocks = [
             (V(x, y), vec(rand(0, 10)) * 93, 38)
-            for x, y in [(100, 80), (895, 145), (275, 402), (843, 420), (520, 55)]
+            for x, y in [(100, 80), (895, 145), (275, 402), (843, 420), (520, 55)] + [(80, 285), (930, 330)][:self.stage]
         ]
         self.shots = []
         self.cool = 0
@@ -351,7 +351,7 @@ class Halo(Game):
             self.orbs.append([random.random() * TAU, 250])
             self.spawn = max(0.78, 1.44 - self.score * 0.035)
         for o in self.orbs[:]:
-            o[1] -= d * (91 + self.score * 2)
+            o[1] -= d * (91 + self.stage * 13 + self.score * 2)
             if o[1] <= 115:
                 self.orbs.remove(o)
                 if cos(self.a - o[0]) >= cos(0.64):
@@ -414,8 +414,8 @@ class Swarm(Game):
             if b.distance_to(self.p) < 26:
                 self.bugs.remove(b)
                 self.hurt(b)
-        self.status = f"Survive  {max(0,math.ceil(30-self.t))}s"
-        if self.t >= 30:
+        self.status = f"Survive  {max(0,math.ceil(30+5*self.stage-self.t))}s"
+        if self.t >= 30 + 5 * self.stage:
             self.end()
 
     def draw(self, s):

@@ -6,7 +6,8 @@ const paths = {
   search: "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 6 6",
   sound: "M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14",
   mute: "M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6",
-  shuffle: "M3 6h3q3 0 6 6t6 6h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3",
+  shuffle:
+    "M3 6h3q3 0 6 6t6 6h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3",
   play: "M6 4v16l14-8z",
   spark: "M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z",
   again: "M4 11a8 8 0 1 1 2 7M4 4v7h7",
@@ -24,7 +25,9 @@ function icon(id) {
     '"/></svg>'
   );
 }
-document.querySelectorAll("[data-icon]").forEach((node) => (node.innerHTML = icon(node.dataset.icon)));
+document
+  .querySelectorAll("[data-icon]")
+  .forEach((node) => (node.innerHTML = icon(node.dataset.icon)));
 const genres = ["All", "Action", "Arcade", "Skill", "Strategy", "Puzzle"];
 const accents = ["#71dfff", "#b79dff", "#ffda70", "#72fac7", "#ff91d5"];
 let selected = "All",
@@ -73,7 +76,10 @@ window.frostSound = function (name) {
 function soundLabels() {
   for (const b of document.querySelectorAll(".sound")) {
     b.innerHTML = icon(profile.sound ? "sound" : "mute");
-    b.setAttribute("aria-label", (b.title = profile.sound ? "Mute sound" : "Enable sound"));
+    b.setAttribute(
+      "aria-label",
+      (b.title = profile.sound ? "Mute sound" : "Enable sound"),
+    );
     b.onclick = () => {
       wake();
       profile.sound = !profile.sound;
@@ -105,7 +111,8 @@ function list() {
         : selected + " games";
   $("count").textContent = profile.favorites.length;
   $("saved").setAttribute("aria-pressed", favoritesOnly);
-  for (const btn of filters.children) btn.setAttribute("aria-pressed", selected === btn.textContent);
+  for (const btn of filters.children)
+    btn.setAttribute("aria-pressed", selected === btn.textContent);
   const grid = $("cards");
   grid.replaceChildren();
   games.forEach(({ name, category }, i) => {
@@ -137,10 +144,14 @@ function list() {
       "</button>";
     card.firstChild.onclick = () => openGame(i);
     card.lastChild.onclick = () => {
-      profile.favorites = fav ? profile.favorites.filter((n) => n !== i) : [...profile.favorites, i];
+      profile.favorites = fav
+        ? profile.favorites.filter((n) => n !== i)
+        : [...profile.favorites, i];
       save();
       list();
-      document.querySelector('[aria-label="Favorite ' + name + '"]')?.focus({ preventScroll: true });
+      document
+        .querySelector('[aria-label="Favorite ' + name + '"]')
+        ?.focus({ preventScroll: true });
     };
     grid.append(card);
   });
@@ -230,7 +241,9 @@ function release() {
   press = [];
   held = left = right = moved = false;
   aimId = null;
-  pad.querySelectorAll(".pressed").forEach((el) => el.classList.remove("pressed"));
+  pad
+    .querySelectorAll(".pressed")
+    .forEach((el) => el.classList.remove("pressed"));
 }
 function engine() {
   ready = false;
@@ -309,7 +322,10 @@ function controls() {
       u: "Undo",
       flag: "Flag",
     }[code];
-    b.setAttribute("aria-label", code.length > 2 && code !== "space" ? code : b.textContent);
+    b.setAttribute(
+      "aria-label",
+      code.length > 2 && code !== "space" ? code : b.textContent,
+    );
     if (["f", "u", "space", "flag"].includes(code)) b.className = "act";
     if (code === "flag") {
       b.setAttribute("aria-pressed", false);
@@ -343,10 +359,11 @@ function setHelp() {
 addEventListener("resize", setHelp);
 function stats() {
   $("score").textContent = score;
-  $("best").textContent = profile.scores[index] || 0;
+  $("best").textContent = profile.scores[trails.key()] || 0;
   $("status").textContent = lastStatus;
 }
-function openGame(i) {
+function openGame(i, level = 0, tour = false) {
+  trails.select(i, level, tour);
   wake();
   release();
   index = i;
@@ -356,7 +373,7 @@ function openGame(i) {
   $("title").textContent = games[i].name;
   $("poster").src = "art/" + i + ".png";
   $("heading").textContent = games[i].name;
-  $("goal").textContent = games[i].goal;
+  trails.intro();
   cover.hidden = false;
   $("pause").disabled = $("retry").disabled = true;
   controls();
@@ -371,13 +388,14 @@ function openGame(i) {
 function play(reset = false) {
   if (failed) {
     engine();
-    openGame(index);
+    openGame(index, trails.stage, trails.tour);
     return;
   }
   if (!ready) return;
   wake();
   release();
   if (reset || mode !== "pause") {
+    trails.start();
     session++;
     score = 0;
     lastStatus = "";
@@ -395,8 +413,9 @@ function pauseRound() {
   if (mode !== "play") return;
   release();
   mode = "pause";
+  $("levels").hidden = $("advance").hidden = true;
   $("heading").textContent = "Paused";
-  $("goal").textContent = games[index].goal;
+  $("goal").textContent = trails.goal();
   cover.hidden = false;
   $("pause").disabled = true;
   showLoad();
@@ -407,12 +426,14 @@ function closeGame() {
   release();
   playerScreen.exit();
   dialog.close();
+  trails.draw();
   list();
 }
 $("back").onclick = closeGame;
 dialog.oncancel = (e) => {
   e.preventDefault();
-  if (playerScreen.active()) playerScreen.exit(); else closeGame();
+  if (playerScreen.active()) playerScreen.exit();
+  else closeGame();
 };
 $("pause").onclick = pauseRound;
 $("retry").onclick = () => play(true);
@@ -503,6 +524,7 @@ window.frostInput = () => {
   const frame = JSON.stringify({
     session,
     index,
+    stage: trails.stage,
     keys: Object.values(keys),
     press,
     xy,
@@ -519,8 +541,8 @@ window.frostReport = (raw) => {
   if (score !== points || lastStatus !== status) {
     score = points;
     lastStatus = status;
-    if (score > (profile.scores[index] || 0)) {
-      profile.scores[index] = score;
+    if (score > (profile.scores[trails.key()] || 0)) {
+      profile.scores[trails.key()] = score;
       save();
     }
     stats();
@@ -530,13 +552,23 @@ window.frostReport = (raw) => {
     release();
     cover.hidden = false;
     $("pause").disabled = true;
-    $("heading").textContent = result === "Draw" ? "Draw" : result ? "You win!" : "Round over";
-    $("goal").textContent = "Score " + score + "   ·   Personal best " + (profile.scores[index] || 0);
+    $("heading").textContent =
+      result === "Draw" ? "Draw" : result ? "You win!" : "Round over";
+    $("goal").textContent =
+      "Score " +
+      score +
+      "   ·   Personal best " +
+      (profile.scores[trails.key()] || 0);
+    trails.finish(result);
     showLoad();
   }
 };
 setInterval(() => {
-  if (mode === "play" && !document.hidden && performance.now() - latestFrame > 12000)
+  if (
+    mode === "play" &&
+    !document.hidden &&
+    performance.now() - latestFrame > 12000
+  )
     frostFail("No frames received");
 }, 3000);
 engine();

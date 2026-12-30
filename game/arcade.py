@@ -45,7 +45,7 @@ class Mooncat(Game):
         self.x = clamp(self.x + k.move.x * 420 * d, 30, 970)
         self.drop -= d
         if self.drop <= 0:
-            self.items.append((V(rand(35, 965), -10), random.random() < 0.24))
+            self.items.append((V(rand(35, 965), -10), random.random() < 0.24 + .05 * self.stage))
             self.drop = 0.92 - 0.028 * self.score
         for a in self.items[:]:
             p, fire = a
@@ -111,8 +111,8 @@ class CloudHop(Game):
             self.pads = [p for p in self.pads if p[1] < 520]
             if self.pads[-1][1] > 0:
                 self.make(1)
-        self.status = f"{self.score} / 150 m"
-        if self.score >= 150:
+        self.status = f"{self.score} / {150 + 50 * self.stage} m"
+        if self.score >= 150 + 50 * self.stage:
             self.end()
         if self.p.y > 530:
             self.end(False)
@@ -141,7 +141,7 @@ class Jetwing(Game):
         self.cool -= d
         if self.cool <= 0:
             self.gates.append([1040, rand(145, 355), False])
-            self.cool = 1.48
+            self.cool = 1.48 - .11 * self.stage
         if not 14 < self.y < 486:
             self.end(False)
         for a in self.gates[:]:
@@ -169,7 +169,7 @@ class Jetwing(Game):
 
 class Stack(Game):
     def setup(self):
-        self.tower = [(350, 300)]
+        self.tower = [(350 + 20 * self.stage, 300 - 40 * self.stage)]
         self.x = 0
         self.sign = 1
 
@@ -228,7 +228,7 @@ class EmberRun(Game):
             self.hazards.append([1050, choose([48, 78, 118]), choose([43, 70, 96])])
             self.cool = random.uniform(1.1, 1.65)
         for a in self.hazards[:]:
-            a[0] -= (352 + self.score * 11) * d
+            a[0] -= (352 + self.stage * 45 + self.score * 11) * d
             x, h, w = a
             if x - 15 < 152 < x + w + 15 and self.y + 16 > 420 - h:
                 self.hurt((152, self.y))
@@ -260,7 +260,7 @@ class Lander(Game):
     def setup(self):
         self.p = V(195, 74)
         self.v = V(43, 0)
-        self.fuel = 9
+        self.fuel = 9 - self.stage
         self.thrust = False
 
     def update(self, d, k):

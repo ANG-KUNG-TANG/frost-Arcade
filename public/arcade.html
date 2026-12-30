@@ -15,7 +15,8 @@
     <script defer src="catalog.js"></script>
     <script defer src="fullscreen.js"></script>
     <script defer src="hub.js"></script>
-    <script defer src="scene.js"></script>
+    <link rel="stylesheet" href="trail.css" />
+    <script defer src="trail.js"></script>
   </head>
   <body>
     <header>
@@ -37,17 +38,23 @@
       </div>
     </header>
     <main class="wrap">
-      <section class="hero" aria-labelledby="featured">
-        <canvas id="alps" width="600" height="146" aria-hidden="true"></canvas>
-        <div class="info">
-          <small><span data-icon="spark"></span> Featured game</small>
-          <h1 id="featured">Snow Clash</h1>
-          <p>Dodge the imps and land 12 snowball hits.</p>
-          <div class="row">
-            <button id="start" class="primary"><span data-icon="play"></span>Play now</button>
-            <button id="random" class="ghost"><span data-icon="shuffle"></span>Surprise me</button>
-          </div>
+      <section aria-label="Arcade map" id="atlas">
+        <div class="mapHead"><div><small>FROST ARCADE &nbsp; / &nbsp; 30 GAMES</small>
+          <h1>Expedition map</h1></div>
+          <div id="tally"></div></div>
+        <div id="regions" aria-label="Choose region"></div>
+        <div id="land">
+          <canvas width="600" height="170" id="terrain" aria-hidden="true"></canvas>
+          <div id="stops"></div>
         </div>
+        <div id="activities">
+          <button id="daily"></button><button id="tour"></button>
+          <button id="start" class="primary"></button>
+          <button id="random" class="ghost"><span data-icon="shuffle"></span>Shuffle</button>
+        </div>
+        <div id="honors"><button id="badges" aria-expanded="false">Trophy case</button><span id="summary"></span>
+          <a href="#library">Browse all games ↓</a></div>
+        <div id="awards" hidden></div>
       </section>
       <section aria-labelledby="library">
         <div class="heading">
@@ -94,8 +101,9 @@
             <img id="poster" alt="" />
             <div class="prompt">
               <h2 id="heading"></h2>
+              <div id="levels" aria-label="Select stage"></div>
               <p id="goal"></p>
-              <button id="go" class="primary"></button> <span id="load" role="status"></span>
+              <button id="go" class="primary"></button> <button id="advance" class="subtle" hidden></button> <span id="load" role="status"></span>
             </div>
           </div>
         </div>

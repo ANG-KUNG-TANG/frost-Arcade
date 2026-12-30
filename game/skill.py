@@ -42,7 +42,7 @@ class Prism(Game):
     def setup(self):
         self.x = 500
         self.bricks = [
-            (R(60 + i * 89, 58 + j * 30, 83, 24), COLORS[j]) for i in range(10) for j in range(4)
+            (R(60 + i * 89, 58 + j * 30, 83, 24), COLORS[j]) for i in range(10) for j in range(4 + self.stage)
         ]
         self.serve()
 
@@ -111,7 +111,7 @@ class Overdrive(Game):
             self.obstacles.append([-48, lanes])
             self.cool = max(0.73, 1.28 - 0.026 * self.score)
         for group in self.obstacles[:]:
-            group[0] += d * (295 + 9 * self.score)
+            group[0] += d * (295 + self.stage * 38 + 9 * self.score)
             y, lanes = group
             if abs(y - 427) < 58 and self.lane in lanes:
                 self.hurt((300 + 100 * self.lane, 427))
@@ -152,7 +152,7 @@ class Rally(Game):
         if k.moved:
             self.y = k.pos.y
         self.y = clamp(self.y + k.move.y * 530 * d, 63, 437)
-        speed = (255 if self.v.x > 0 else 120) * d
+        speed = (255 + 25 * self.stage if self.v.x > 0 else 120) * d
         self.bot = clamp(self.bot + clamp(self.p.y - self.bot, -speed, speed), 52, 448)
         self.delay -= d
         if self.delay > 0:
@@ -188,7 +188,7 @@ class Rally(Game):
 class Putt(Game):
     def setup(self):
         self.course = 0
-        self.shots = 9
+        self.shots = 9 - self.stage
         self.load()
 
     def load(self):
@@ -258,7 +258,7 @@ class Gallery(Game):
         self.cool -= d
         self.aim = k.pos.copy()
         if self.cool <= 0:
-            self.balls.append([V(rand(62, 938), rand(70, 430)), 1.65, random.random() < 0.22])
+            self.balls.append([V(rand(62, 938), rand(70, 430)), 1.65 - .25 * self.stage, random.random() < 0.22])
             self.cool = random.uniform(0.38, 0.73)
         for a in self.balls[:]:
             a[1] -= d
@@ -313,9 +313,9 @@ class Hook(Game):
             self.meter = 0
         if self.score >= 3:
             self.end()
-        if self.t >= 32:
+        if self.t >= 32 - self.stage * 3:
             self.end(False)
-        self.status = f"{self.score} / 3 fish    {max(0,math.ceil(32-self.t))}s"
+        self.status = f"{self.score} / 3 fish    {max(0,math.ceil(32-self.stage*3-self.t))}s"
 
     def draw(self, s):
         for i in range(38):
