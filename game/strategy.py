@@ -66,7 +66,7 @@ class Sprout(Game):
         if self.delay > 0:
             return
         self.facing = self.next
-        self.delay = 0.165 - 0.004 * self.score
+        self.delay = 0.165 - .015 * self.stage - 0.004 * self.score
         p = add(self.tail[0], self.next)
         if p in self.tail[:-1] or not (0 <= p[0] < 26 and 0 <= p[1] < 15):
             self.end(False)
@@ -116,6 +116,7 @@ class Labyrinth(Game):
             self.open.update([b, ((a[0] + b[0]) // 2, (a[1] + b[1]) // 2)])
             stack.append(b)
         self.gems = {(1, 15), (29, 1), (15, 7)}
+        self.gems.update([(9, 9), (23, 11)][:self.stage])
         self.delay = 0
         self.trail = set()
 
@@ -158,6 +159,13 @@ class Cargo(Game):
         self.p = (5, 6)
         self.crates = {(3, 3), (7, 3), (5, 5)}
         self.goals = {(3, 1), (7, 1), (2, 5)}
+        if self.stage:
+            # Reflect the entire solvable warehouse, including the player.
+            def reflect(p):
+                x, y = p
+                return (10 - x, y) if self.stage == 1 else (x, 7 - y)
+            self.p = reflect(self.p)
+            self.walls, self.crates, self.goals = [set(map(reflect, a)) for a in (self.walls, self.crates, self.goals)]
         self.past = []
 
     def update(self, d, k):
@@ -216,7 +224,7 @@ class Crosswalk(Game):
                 self.end()
         for car in self.cars:
             x, i, _ = car
-            car[0] = (x + d * (124 + 19 * (i % 4) + self.score * 25) * (-1) ** i + 50) % 1100 - 50
+            car[0] = (x + d * (124 + self.stage * 23 + 19 * (i % 4) + self.score * 25) * (-1) ** i + 50) % 1100 - 50
             if self.p[1] == i and abs(self.p[0] * 50 + 25 - car[0]) < 42 and not self.inv:
                 self.hurt((car[0], i * 50 + 25))
                 self.p = (10, 9)
@@ -239,7 +247,7 @@ class Crosswalk(Game):
 
 class Tint(Game):
     def setup(self):
-        self.left = 19
+        self.left = 19 - self.stage
         # Reject boards for which our simple solver cannot find a winning route.
         while True:
             self.grid = {p: rand(0, 4) for p in cells(10, 10)}
@@ -296,7 +304,7 @@ class Tint(Game):
 class Circuit(Game):
     def setup(self):
         self.grid = {p: set() for p in cells(7, 5)}
-        self.root = (3, 2)
+        self.root = [(3, 2), (0, 2), (6, 4)][self.stage]
         seen = {self.root}
         # A spanning tree ensures at least one solution for each board.
         while len(seen) < 35:

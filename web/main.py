@@ -31,7 +31,7 @@ async def browser_loop(host):
             state = json.loads(str(frame))
             if session != state["session"]:
                 session = state["session"]
-                game = GAMES[state["index"]][0]()
+                game = GAMES[state["index"]][0](state.get("stage", 0))
                 controls = Controls()
             controls.clear()
             controls.held = {KEYS[key] for key in state["keys"]}

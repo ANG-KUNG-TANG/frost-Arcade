@@ -1,0 +1,309 @@
+#atlas {
+  margin: 32px 0 40px;
+}
+.mapHead,
+#regions,
+#activities,
+#honors,
+#levels {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mapHead {
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.mapHead h1 {
+  font-size: clamp(26px, 4vw, 48px);
+  letter-spacing: -0.055em;
+  margin: 4px 0;
+}
+.mapHead small,
+#regions span,
+#activities span:not([data-icon]) {
+  display: block;
+  color: var(--ice);
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+#tally {
+  text-align: right;
+  color: #ffda70;
+  font-weight: bold;
+  font-size: 20px;
+}
+#tally small {
+  color: var(--muted);
+}
+#regions {
+  gap: 5px;
+}
+#regions button,
+#activities button {
+  flex: 1;
+  padding: 10px 4px;
+  min-height: 62px;
+  height: auto;
+}
+#regions button,
+#daily,
+#tour {
+  border: 1px solid #ffffff17;
+  background: #18233b;
+  flex-direction: column;
+  gap: 4px;
+}
+#regions button {
+  border-radius: 12px 12px 0 0;
+  border-bottom: none;
+}
+#regions span {
+  color: var(--muted);
+  font-size: 10px;
+}
+#regions button[aria-pressed="true"] {
+  background: var(--ice);
+  color: #0b1629;
+}
+#regions button[aria-pressed="true"] span {
+  color: inherit;
+}
+#land {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 0 0 20px 20px;
+  border-top: 3px solid var(--ice);
+  height: clamp(300px, 29vw, 390px);
+}
+#terrain {
+  width: 100%;
+  height: 100%;
+}
+#stops button {
+  position: absolute;
+  translate: -50% -40%;
+  flex-direction: column;
+  height: auto;
+  padding: 0;
+  gap: 0;
+  background: none;
+  white-space: nowrap;
+  color: #fff;
+}
+#stops img {
+  width: clamp(84px, 9vw, 123px);
+  aspect-ratio: 2;
+  border-radius: 13px;
+  border: 3px solid #f0fcff;
+  box-shadow:
+    0 5px 0 #13254b,
+    0 10px 30px #07163277;
+}
+#stops span {
+  margin-top: 6px;
+  background: #0b152de8;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: clamp(12px, 1.3vw, 16px);
+}
+#stops b {
+  background: #11213e;
+  color: #ffdf73;
+  border-radius: 0 0 7px 7px;
+  padding: 0 6px 3px;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+#stops button:hover,
+#stops button:focus-visible {
+  transform: translateY(-6px);
+}
+#stops button:hover img {
+  border-color: #ffd567;
+}
+#activities {
+  margin: 12px auto;
+}
+#activities button:hover,
+#regions button:not([aria-pressed="true"]):hover {
+  background: #33476c;
+  color: white;
+}
+#honors {
+  font-size: 14px;
+  color: #b7c7e4;
+}
+#honors a {
+  color: var(--ice);
+  margin-left: auto;
+}
+#badges {
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  height: 36px;
+  color: #ffdc82;
+}
+#awards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 9px;
+  padding: 14px 0;
+}
+#awards div {
+  padding: 16px;
+  background: #17223a;
+  border-radius: 12px;
+  color: #c8d4eb;
+  font-weight: bold;
+}
+#awards span {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: #abbcd4;
+  margin-top: 6px;
+}
+#awards .won {
+  color: #ffdc82;
+}
+#levels {
+  justify-content: center;
+  margin: 15px 0;
+}
+#levels button {
+  padding: 0 15px;
+  height: 38px;
+  background: #1e3457;
+  border: 1px solid #647b9e;
+}
+#levels button[aria-pressed="true"] {
+  background: #e0f6ff;
+  color: #12223a;
+}
+#arena #poster {
+  max-height: 34%;
+  object-fit: contain;
+  flex-shrink: 1;
+}
+#arena .prompt {
+  padding: 8px;
+}
+#arena .toolbar h2 {
+  font-size: clamp(16px, 2vw, 28px);
+}
+#load:empty {
+  display: none;
+}
+@media (max-width: 700px) {
+  #atlas {
+    margin: 20px 0;
+  }
+  .mapHead {
+    margin-bottom: 14px;
+  }
+  .mapHead small {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  #tally {
+    font-size: 16px;
+  }
+  #regions {
+    gap: 3px;
+  }
+  #regions button {
+    font-size: 11px;
+    padding: 3px;
+    line-height: 1.12;
+    min-width: 0;
+    min-height: 54px;
+  }
+  #regions span {
+    display: none;
+  }
+  #land {
+    height: clamp(310px, 76vw, 395px);
+  }
+  #stops img {
+    width: clamp(70px, 22vw, 112px);
+  }
+  #stops span {
+    font-size: clamp(10px, 2.9vw, 14px);
+    padding: 3px 4px;
+  }
+  #stops b {
+    font-size: 12px;
+  }
+  #activities {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  #activities button {
+    font-size: 13px;
+    min-height: 48px;
+  }
+  #activities span:not([data-icon]) {
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+  #honors {
+    flex-wrap: wrap;
+    font-size: 12px;
+  }
+  #badges {
+    font-size: 13px;
+  }
+  #honors a {
+    margin: 0;
+  }
+  #arena .toolbar h2 {
+    font-size: 13px;
+  }
+}
+@media (max-width: 930px), (max-height: 660px) {
+  #levels {
+    margin: 6px 0;
+    gap: 5px;
+  }
+  #levels button {
+    height: 29px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+  #arena .prompt p {
+    margin: 6px auto 9px;
+    font-size: 14px;
+  }
+  #arena #poster {
+    display: none;
+  }
+}
+@media (max-width: 550px) {
+  #arena:has(.cover:not([hidden])) .stage {
+    aspect-ratio: auto;
+    height: min(275px, 48dvh);
+  }
+  #arena .prompt p {
+    max-width: 290px;
+  }
+}
+@media (max-height: 430px) and (orientation: landscape) {
+  #arena .prompt h2 {
+    font-size: 18px;
+  }
+  #arena .prompt button {
+    height: 30px;
+  }
+  #arena .tools {
+    flex-wrap: wrap;
+  }
+}
+@media(max-width:550px){
+ #arena .prompt #advance{font-size:12px;padding:0 9px}
+ #go{padding:0 12px}
+}

@@ -51,6 +51,13 @@ def check_library(browser, url):
     page.fill("#query","Kick")
     assert page.locator(".card").count() == 1
     page.fill("#query","")
+    assert page.locator("#regions button").count() == 5
+    mapped = set()
+    for region in range(5):
+        page.locator("#regions button").nth(region).click()
+        mapped.update(page.locator("#stops span").all_text_contents())
+    assert len(mapped) == 30
+    page.locator("#regions button").first.click()
     page.click("#start")
     page.wait_for_function("ready",timeout=80000)
     page.evaluate("""() => {
@@ -90,6 +97,14 @@ def check_library(browser, url):
             assert page.evaluate("score")>0
         page.keyboard.press("Escape")
         assert page.evaluate("mode")=="closed"
+    # Verify the new settings reach the actual Python engine, not just the intro.
+    page.locator("#regions button").last.click()
+    for level, mines in ((1, 16), (2, 19)):
+        page.locator("#stops button").nth(3).click()
+        page.locator("#levels button").nth(level).click()
+        page.click("#go")
+        page.wait_for_function("n => lastStatus.includes('/ '+n+' flags')", arg=mines)
+        page.click("#back")
     page.reload(wait_until="domcontentloaded")
     assert page.evaluate("profile.scores[19]>0 && profile.favorites[0]===0")
     assert not errors, errors

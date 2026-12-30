@@ -68,7 +68,7 @@ class Pairs(Game):
                         self.score += max(0, 50 - self.moves)
                         self.end()
                 else:
-                    self.timer = 0.76
+                    self.timer = 0.76 - self.stage * .17
         self.status = f"{len(self.found)//2} / 10 pairs"
 
     def draw(self, s):
@@ -95,7 +95,7 @@ class Lanterns(Game):
         self.on = set()
         self.moves = 0
         while not self.on:
-            for p in random.sample(cells(5, 5), 6):
+            for p in random.sample(cells(5, 5), 6 + 3 * self.stage):
                 self.toggle(p)
 
     def toggle(self, p):
@@ -166,7 +166,7 @@ class Three(Game):
             self.delay = max(0, self.delay - d)
             if not self.delay:
                 i = self.find(2)
-                if i is None and random.random() < 0.86:
+                if i is None and random.random() < (0.86, .94, 1)[self.stage]:
                     i = self.find(1)
                 if i is None:
                     i = choose([j for j, x in enumerate(self.board) if not x])
@@ -216,7 +216,7 @@ class MineGarden(Game):
             elif k.click and p not in self.flags:
                 if not self.mines:
                     self.mines = set(
-                        random.sample(sorted(set(cells(12, 8)) - self.around(p) - {p}), 13)
+                        random.sample(sorted(set(cells(12, 8)) - self.around(p) - {p}), 13 + self.stage * 3)
                     )
                 if p in self.mines:
                     self.end(False)
@@ -232,9 +232,9 @@ class MineGarden(Game):
                         stack.extend(near - self.safe)
                 Audio.play()
                 self.score = len(self.safe)
-                if self.score == 83:
+                if self.score == 83 - self.stage * 3:
                     self.end()
-        self.status = f"{len(self.flags)} / 13 flags"
+        self.status = f"{len(self.flags)} / {13 + 3 * self.stage} flags"
 
     def draw(self, s):
         for x, y in cells(12, 8):
@@ -290,14 +290,14 @@ class Echo(Game):
                 Audio.play()
                 if self.at == len(self.seq):
                     self.point()
-                    if self.score >= 8:
+                    if self.score >= 8 + self.stage:
                         self.end()
                     else:
                         self.start()
 
     def draw(self, s):
         text(s, self.status, (132, 226), 24)
-        text(s, f"{len(self.seq)} / 8", (132, 267), 20, FAINT)
+        text(s, f"{len(self.seq)} / {8 + self.stage}", (132, 267), 20, FAINT)
         for i in range(4):
             p = V(390 + i % 2 * 220, 140 + i // 2 * 220)
             c = COLORS[i]
@@ -348,7 +348,7 @@ class Merge(Game):
                 self.score += gain
                 self.spawn()
                 Audio.play("pick" if gain else "tap")
-                if max(self.grid.values()) >= 192:
+                if max(self.grid.values()) >= 192 * (2 ** self.stage):
                     self.end()
                 elif all(self.slide(v)[0] == self.grid for v in dirs):
                     self.end(False)

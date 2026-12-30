@@ -233,7 +233,7 @@ def snow(s, p, r=12):
 
 
 @lru_cache(36)
-def backdrop(i, w=W, h=H):
+def backdrop(i, w=W, h=H, stage=0):
     """Paint the sky once. No file or network access in the game loop."""
     s = pg.Surface((w, h))
     rng = random.Random(604 + i)
@@ -252,6 +252,8 @@ def backdrop(i, w=W, h=H):
         "#8e4b4b",
     ]
     base = pg.Color(sky[i % len(sky)])
+    if stage:
+        base = base.lerp('#117c8b' if stage == 1 else '#963b86', 0.64)
     for y in range(h):
         line(s, base.lerp("#111731", 0.74 - 0.70 * y / h), (0, y), (w, y), 1)
     for _ in range(w // 3):
@@ -356,7 +358,8 @@ class Controls:
 
 
 class Game:
-    def __init__(self):
+    def __init__(self, stage=0):
+        self.stage = stage if stage in (0, 1, 2) else 0
         self.t = self.score = self.inv = 0
         self.hp = 3
         self.result = None
@@ -373,7 +376,7 @@ class Game:
         self.update(d, k)
 
     def paint(self, s):
-        s.blit(backdrop(self.index), (0, 0))
+        s.blit(backdrop(self.index, stage=self.stage), (0, 0))
         self.draw(s)
         for p, v, a, c in self.fx:
             dot(s, c, p, a * 10)
