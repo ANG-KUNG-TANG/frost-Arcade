@@ -7,11 +7,14 @@ os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
 import pygame as pg
 from catalog import GAMES
-from core import Audio, Controls, H, W
+from core import Audio, Controls, H, W, font
 
 
 class Expedition(unittest.TestCase):
     def test_all_ninety_stages(self):
+        # Earlier test modules can close SDL, invalidating cached native objects.
+        font.cache_clear()
+        Audio.sounds.clear()
         pg.display.init()
         pg.font.init()
         surface = pg.display.set_mode((W, H))
