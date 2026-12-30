@@ -8,6 +8,14 @@ Wispvale needs WebGL 2. Its field guide explains movement, spells and quests. Pr
 
 [Golden Empires](https://github.com/ANG-KUNG-TANG/Golden-Empire) runs from its own live deployment inside the player. The campaign artwork comes from its apps/web/public/assets/art/dynasties.webp. Use the fullscreen button while the frame has keyboard focus. Select **Open directly** to access existing standalone saves or if embedding is blocked. Some browsers separate embedded storage from standalone saves. The automated player test substitutes a fixture for the remote game.
 
+## Wispvale · The Bell That Forgot Morning
+
+Open Wispvale from the new featured game selector. Start the prologue, resume a save, or confirm Skip prologue twice for immediate flight. Standard and Gentle are available at the title or in the journal.
+
+Use Guide (R) close to each landmark. Press F to interact on the ground, J or a short click to fire Spark during a spirit’s recovery, and Q to calm an exposed spirit. Open the journal with Tab or the book button. Track favors there and manage unlocked cosmetics. The map shows the active objective with a star.
+
+The new story imports the original stones, charms, flight permission and location on first use. It saves to wispvale-journey-2 with a backup. Cloudkeep remains on its own save at last-post.html, accessible from the Wispvale title screen.
+
 ## Wispvale · The Last Post of Cloudkeep
 
 Tap the quest card or press J to open your journal. Guide (R) points to the next objective. Cast Bloom (Q) by each crystal and return to the Starwell. Existing players who earned flight can begin directly with the lost couriers.

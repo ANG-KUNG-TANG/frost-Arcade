@@ -24,7 +24,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Wispvale • The Last Post of Cloudkeep</title>
+<title>Wispvale • The Bell That Forgot Morning</title>
 <style>
 :root {
   --gold: #ffdc95;
@@ -636,20 +636,33 @@ strong {
 @media (max-width:480px) and (orientation:portrait) {
   #tools {max-width:76px}
 }
-#quest{cursor:pointer;pointer-events:auto}
-#duel{position:absolute;top:25%;left:50%;transform:translateX(-50%);width:min(320px,90vw);padding:12px;text-align:center;border-radius:16px;background:#141630ed;border:1px solid #ffd890;color:white}
-#cue{font:22px Georgia;color:#ffdf9d;margin:5px}
-#deadline{height:5px;background:#8bffdf;transform-origin:left}
-#pages{text-align:left;font:16px Georgia}
-#pages p:first-child{border-left:2px solid #ffdf98;padding-left:14px;color:#ffdf98}
-#choices button{margin:4px}
-#quest:focus-visible{outline:2px solid gold}
+#welcome{position:fixed;inset:0;overflow:auto;background:linear-gradient(90deg,#101b32fa,#172039db 31%,transparent 85%),linear-gradient(0deg,#19234188,transparent);padding:7vh 7vw;color:white;touch-action:pan-y}
+#welcome *{touch-action:pan-y}#welcome article{max-width:460px;margin:6vh 0}
+#welcome h1{font:clamp(58px,8vw,110px)/1 Georgia;letter-spacing:-.065em;margin:16px 0}
+#welcome h2{font:italic clamp(21px,3vw,30px) Georgia;color:#ffdc91;margin:0}
+#welcome p{font:17px/1.6 Georgia;margin:24px 0}
+#welcome a{color:#ffe1a8;text-decoration:none;font-weight:bold}
+#welcome button,#storyPanel button{margin:4px 4px 4px 0}#welcome button:hover{transform:translateY(-2px)}
+#storyPanel p{white-space:pre-line;text-align:left}#quest{pointer-events:auto;cursor:pointer}
+#notice,#fight{position:fixed;top:20%;left:50%;transform:translateX(-50%);background:#172440e8;padding:10px 15px;color:#ffdf91;border-radius:10px;text-align:center}
+#notice{top:3px;z-index:15;font-size:12px}
+#actions{position:absolute;right:24px;bottom:120px;display:flex;gap:5px}
+#actions button{background:#182844de;border:1px solid #ffdf95;border-radius:16px;padding:13px;font-weight:bold}
+@media(max-width:900px),(pointer:coarse){#actions{right:8px;bottom:135px}#actions button{font-size:12px;padding:10px}#fight{top:28%;font-size:12px;width:max-content;max-width:75vw}#welcome{background:linear-gradient(90deg,#111d34ef,#111d3480)}}
+@media(max-height:500px){#actions{bottom:98px}#welcome{padding:14px}#welcome *{touch-action:pan-y}#welcome article{margin:0}#welcome h1{font-size:43px}#welcome p{margin:8px 0}}
 </style><script defer src="fullscreen.js"></script></head>
 <body>
 <canvas id="view" tabindex="0" aria-label="Wispvale 3D world"></canvas>
-<div id="hud">
-<div id="duel" hidden><div id="sequence"></div><div id="cue"></div><div id="deadline"></div></div>
-<div role="button" title="Story journal (J)" aria-label="Story journal" tabindex="0" id="quest"  class="glass">
+<div id="welcome"><a href="./">← GameHub</a><article>
+<div class="label">✦ &nbsp; A tale of three sounds</div><h1>Wispvale</h1><h2>The Bell That Forgot Morning</h2>
+<p>One bell falls silent. A fox dreams in borrowed voices. Before morning comes, find out why the village is forgetting your name.</p>
+<button class="primary" id="begin">Start journey</button>
+<button id="difficulty" class="outline" title="Change difficulty">Standard</button><br>
+<button class="outline" id="skip">Skip prologue</button><p><a href="last-post.html">Play The Last Post of Cloudkeep ↗</a></p>
+</article></div>
+<div id="notice" hidden></div><div id="hud" hidden>
+<div id="fight" hidden></div><div id="actions"><button id="spark" hidden>J · Spark</button><button id="use">F · Talk</button><button id="book" aria-label="Journal">▤</button></div>
+<div id="quest" class="glass">
 <svg viewBox="0 0 56 56" class="crest"><path d="M28 2 50 15V41L28 54 6 41V15Z" fill="#182745" stroke="#e6bc73"/><circle cx="28" cy="28" r="17" stroke="#ffcf80" opacity=".5" fill="none"/><path d="m28 6 4 17 12 5-12 4-4 17-4-17-12-4 12-5Z" fill="#ffdd85"/><path d="m28 20 4 8-4 8-4-8Z" fill="#fffcea"/></svg>
 <div><div class="label" id="questType">Main quest</div><div id="goal">Wake the waystones</div><div id="step">Cast Bloom near a crystal</div></div><div id="count">0 / 3</div></div>
 <div id="tools"><button id="hubBack" title="GameHub" aria-label="Return to GameHub" onclick="location.assign('./')"><svg viewBox="0 0 24 24"><path d="M3 10 12 3 21 10v11h-6v-7H9v7H3Z"/></svg></button><button id="expand" aria-label="Fullscreen"></button><button id="help" aria-label="Field guide" title="Field guide (H)">?</button><button id="audio" aria-label="Sound effects" title="Toggle sound effects"></button></div>
@@ -669,20 +682,15 @@ strong {
 <button id="close" aria-label="Close panel">×</button>
 <div class="label">✦ &nbsp; Wispvale &nbsp; ✦</div>
 <h1 id="heading"></h1>
-<div id="bookPanel" hidden>
-<div id="choices" hidden><p>“I can go home,” Nera whispers. “But what will protect the valley when the river rises?”</p>
-<button id="chorus" class="primary">Share the bell · Twin Bloom</button>
-<button id="quiet" class="outline">Plant willows · Swift flight</button></div>
-<div id="pages"></div><button hidden id="replay" class="outline">Replay the duel and choose again</button></div>
-<div id="guidePanel"><button id="read" class="outline">Story journal · J</button><p>Three sleeping waystones keep the Starwell sealed. Wake them in any order, then bring the magic home to the castle.</p>
+<div id="storyPanel" hidden></div><div id="guidePanel"><button id="exitFight" class="outline">Leave encounter</button><p>Three sleeping waystones keep the Starwell sealed. Wake them in any order, then bring the magic home to the castle.</p>
 <div id="guideText"></div>
 <div class="helpRow"><kbd>Q</kbd><span><strong>Bloom</strong> grows flowers and wakes a crystal within 5 m.</span></div>
 <div class="helpRow"><kbd>E</kbd><span><strong>Windstep</strong> dashes in your direction of travel. It works in midair.</span></div>
-<div class="helpRow"><kbd>R</kbd><span><strong>Guide</strong> turns you toward the next goal and lights a trail. After the last toll, it finds sun charms.</span></div>
+<div class="helpRow"><kbd>R</kbd><span><strong>Guide</strong> turns you toward the next goal and lights a trail. After flight, use Guide to reveal clues. F interacts, J fires Spark and Tab opens your journal. Track charms or favors there.</span></div>
 <p id="bonus">Look for six golden sun charms on your travels. Collect them all for a crown of stars.</p>
 <button class="outline" id="reset">Restart adventure</button></div>
-<div id="mapPanel" hidden><canvas id="atlas" width="880" height="880"></canvas><div class="legend">◆ Waystone &nbsp; ★ Starwell &nbsp; ▲ You &nbsp; ✧ Charm &nbsp; ✦ Story</div></div>
-<div id="winPanel" hidden><p>The Starwell gives you wings. But the sun stops halfway down the sky. Three postbirds hang frozen in rings of light. One wears Nera’s silver band.</p><p id="flightHelp"></p></div>
+<div id="mapPanel" hidden><canvas id="atlas" width="880" height="880"></canvas><div class="legend">◆ Waystone &nbsp; ★ Starwell &nbsp; ▲ You &nbsp; ✧ Charm</div></div>
+<div id="winPanel" hidden><p>The Starwell sings again. You’ve earned the gift of flight!</p><p id="flightHelp"></p></div>
 <div id="buttons"><button id="swap" class="outline">Map</button><button id="resume" class="primary">Resume</button></div>
 </section></div>
 <div id="load">✦ &nbsp; Opening Wispvale…</div>
@@ -745,14 +753,13 @@ const sky = new T.Mesh(
     depthWrite: false,
     vertexShader:
       "varying vec3 dir; void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
-    uniforms:{dusk:{value:0}},
-    fragmentShader: `uniform float dusk; varying vec3 dir; void main(){
+    fragmentShader: `varying vec3 dir; void main(){
  vec3 d=normalize(dir); float y=max(0.,d.y);
  vec3 col=mix(vec3(.89,.95,1.),vec3(.21,.66,.98),smoothstep(.0,.4,y));
  col=mix(col,vec3(.085,.29,.75),smoothstep(.35,1.,y));
  float glow=max(0.,dot(d,normalize(vec3(.54,.39,-1.))));
  col+=vec3(.53,.38,.19)*pow(glow,17.)+vec3(.85,.8,.51)*smoothstep(.998,.9985,glow);
- gl_FragColor=vec4(mix(col,vec3(.79,.38,.54)*(1.-smoothstep(.0,.34,y))+vec3(.105,.08,.31)+.15*col,dusk),1.);}`,
+ gl_FragColor=vec4(col,1.);}`,
   }),
 );
 scene.add(sky);
@@ -1589,12 +1596,54 @@ function animateWitch(time, walk, air, cast, fly) {
 </script>
 <script>
 // Quest, spell effects, input and simulation
-const SAVE = "wispvale-journey-1",
-  fresh = () => ({ mail:0, cleared:false, ending:"", stones: 0, charms: 0, won: false, x: 0, z: 26, a: 0, muted: false });
-let state = fresh();
-try {
-  Object.assign(state, JSON.parse(localStorage.getItem(SAVE) || "{}"));
-} catch {}
+const SAVE="wispvale-journey-2", fresh=()=>({
+  version:2,revision:0,stones:0,charms:0,won:false,x:0,z:26,a:0,muted:false,
+  invited:false,accepted:false,clapper:false,healed:0,progress:[0,0,0],stage:0,ritual:"",
+  favors:[0,0,0],wear:0,pin:-1,gentle:false,still:matchMedia("(prefers-reduced-motion: reduce)").matches
+});
+let state=fresh(), battle=null, previous="",existing=false;
+function storageNote(msg){el("notice").hidden=false;el("notice").textContent=msg}
+function safe(x,z){
+  return Number.isFinite(x)&&Number.isFinite(z)&&hypot(x,z)<66&&
+    blocks.every(b=>hypot(x-b.x,z-b.z)>b.r+.32)
+}
+for(const key of [SAVE,SAVE+"-backup","wispvale-journey-1"]){
+ try{
+  const raw=localStorage.getItem(key);if(!raw)continue;
+  const s=JSON.parse(raw),old=key.endsWith("-1");
+  if(!s||typeof s.won!=="boolean"||!Number.isInteger(s.stones)||!Number.isInteger(s.charms)||
+    (!old&&(s.version!==2||!Array.isArray(s.progress)||!Array.isArray(s.favors))))throw Error();
+  const n=fresh();
+  for(const k in n)if(typeof n[k]===typeof s[k]&&typeof n[k]==="boolean")n[k]=s[k];
+  n.stones=n.won?7:s.stones&7;n.charms=s.charms&63;
+  if(safe(s.x,s.z)){n.x=s.x;n.z=s.z}
+  n.a=Number.isFinite(s.a)?s.a:0;
+  if(!old){
+    n.revision=s.revision>>>0;n.accepted=n.won&&n.accepted;n.healed=n.accepted?s.healed&7:0;
+    n.clapper=n.clapper&&n.healed===7;n.stage=n.clapper?clamp(s.stage|0,0,3):0;
+    n.ritual=n.stage===3&&["bell","lights"].includes(s.ritual)?s.ritual:"";
+    n.progress=[3,7,3].map((m,i)=>clamp(s.progress[i]|0,0,m));
+    n.favors=[6,4,4].map((m,i)=>clamp(s.favors[i]|0,0,m));
+    n.wear=s.wear&7;n.pin=clamp(s.pin|0,-1,6);
+    previous=raw;
+  }
+  state=n;existing=true;break;
+ }catch{storageNote("Save unavailable · Checking recovery copy")}
+}
+function save(){
+ const x=battle?battle.home.x:pos.x,z=battle?battle.home.z:pos.z;
+ if(safe(x,z))Object.assign(state,{x,z});
+ state.a=yaw;state.revision++;
+ try{
+  const data=JSON.stringify(state);
+  if(previous)localStorage.setItem(SAVE+"-backup",previous);
+  localStorage.setItem(SAVE,data);
+  if(localStorage.getItem(SAVE)!==data)throw Error();
+  if(!previous)localStorage.setItem(SAVE+"-backup",data);
+  previous=data;
+  if(!el("notice").hidden)storageNote("Recovered journey · Saved locally");
+ }catch{storageNote("Progress is temporary · Storage unavailable")}
+}
 let yaw = state.a,
   tilt = 0.102,
   dist = 7.95,
@@ -1618,12 +1667,6 @@ let nextRipple = 0,
   dashTime = 0,
   desiredYaw = null,
   ac;
-function save() {
-  Object.assign(state, { x: pos.x, z: pos.z, a: yaw });
-  try {
-    localStorage.setItem(SAVE, JSON.stringify(state));
-  } catch {}
-}
 function unlock() {
   if (!state.muted)
     try {
@@ -1667,7 +1710,7 @@ function distance(s) {
   return hypot(pos.x - s.x, pos.z - s.z);
 }
 function nearest() {
-  const active=destination(); if(active)return active;
+  const objective=targetStory();if(objective)return objective;
   let list = state.won
     ? moons
         .map((m, i) => ({
@@ -1701,152 +1744,6 @@ for (let j = 0; j < 7; j++)
     0,
     false,
   );
-// The Last Post of Cloudkeep. Only completed milestones persist across visits.
-const posts = [
-  ["Pip", -23,27,0xffbf60,"qe","Pip carried a grocery list. Under the flour and pears, a child had written, “If you see my mother up there, tell her I can tie my own shoes now.”"],
-  ["Rue",42,1,0x64faff,"eqr","A map on Rue’s leg marks every house that went dark in the flood. A note in Nera’s hand reads, “I rang the bell until the river turned. I can’t seem to stop.”"],
-  ["Kit",25,-49,0xff9bde,"reqe","Kit’s envelope is addressed to you. “Little apprentice, the bell needs a keeper only because we taught it one name. Teach it the names of the whole valley.”"]
-].map(([name,x,z,color,code,letter])=>({name,x,z,color,code,letter,y:height(x,z)}));
-const keeper = {name:"The Bellkeeper",x:0,z:26,y:height(0,26),color:0xef99ff};
-const runes = {q:"Bloom",e:"Windstep",r:"Guide"};
-const ink = {q:0x69ffd2,e:0x6fdcff,r:0xe5a4ff};
-const memory = [
-  "Dewstone • The water remembers a woman hauling a bronze bell uphill through the rain.",
-  "Sunstone • A little girl waits at an empty supper table. She keeps her mother’s tea warm with a candle.",
-  "Duskstone • In the crystal you see your teacher Nera, beating back the river with each toll. Her shadow is still ringing."
-];
-function destination(){
-  if(!state.won || state.ending) return null;
-  return posts.filter((p,i)=>!(state.mail & (1<<i))).sort((a,b)=>distance(a)-distance(b))[0] || keeper;
-}
-function bird(col){
-  const body=group(), wings=[];
-  mesh(body,rock,col,0,0,0,.41,.46,.36);
-  mesh(body,cone,0xffb568,0,.01,.4,.09,.21,.09,Math.PI/2);
-  for(const sign of [-1,1]){
-    const pivot=group(body,.27*sign,0,0);
-    wings.push(pivot);
-    mesh(pivot,diamond,0xfff6cc,sign*.31,.07,0,.42,.18,.14);
-    mesh(body,round,0x232042,sign*.15,.13,.32,.065);
-  }
-  glow(body,0,0,0,col,2,.46);
-  return {body,wings};
-}
-const flock=posts.map(p=>{
-  const b=bird(p.color);
-  b.hoop=mesh(scene,new T.TorusGeometry(1.16,.055,6,40),p.color,p.x,p.y+2,p.z,1,1,1,0,0,0,false);
-  return b;
-});
-const shade=group(), orb=mesh(scene,diamond,0xff88ea,0,0,0,.4);
-mesh(shade,cone,0x452566,0,0,0,1.35,3,1.35);
-mesh(shade,rock,0x241735,0,1.36,0,.85);
-mesh(shade,tube,0xe2a447,0,1.94,0,1,.14,1);
-for(const sign of [-1,1]){
-  mesh(shade,diamond,0xffde99,sign*.29,1.36,.77,.09,.22,.09,0,0,0,false);
-  mesh(shade,cone,0xffde99,sign*.64,2.3,0,.19,.9,.19,0,0,-sign*.35);
-}
-glow(shade,0,1,0,0xdb68ff,5,.55);
-let trial=null;
-function updateStory(){
-  const dest=destination();
-  el("questType").textContent=(state.ending?"Epilogue":!state.won?"I · The flood":dest===keeper?"III · Last toll":"II · Lost post")+"  ▤";
-  if(!state.won)return;
-  el("goal").textContent=state.ending?(state.ending==="chorus"?"A hundred bells":"The quiet road"):dest===keeper?"Face the keeper":"Free the couriers";
-  el("step").textContent=dest?"Guide → within 7 m · Bloom":state.charms===63?"Crown earned · Free flight":"Guide finds sun charms";
-  el("count").textContent=dest===keeper?"✦":dest?bits(state.mail)+" / 3":"✓";
-}
-function journal(){
-  const lines=["Nera, your teacher, saved Briar Meadow from a flood. The next morning she vanished. Now the castle bell rings underwater. Wake the three crystals with Bloom and carry their memories to the Starwell."];
-  memory.forEach((m,i)=>{if(state.stones&(1<<i))lines.push(m)});
-  if(state.won) lines.push("Three little postbirds are trapped in the long dusk. Follow Guide, then cast Bloom within 7 m. Echo the spells in order before the timer runs out. Your spells change into counters during a challenge.");
-  posts.forEach((p,i)=>{if(state.mail&(1<<i))lines.push(p.letter)});
-  if(state.mail===7) lines.push("Return to Briar Meadow. Nera’s shadow guards the last toll. Cast Bloom nearby to begin. Match each incoming spell before it hits. Three misses scatter the spell. You can try again. Afterward, choose Twin Bloom to gather charms from 9 m away or Swift Flight to fly faster.");
-  if(state.ending) lines.push(state.ending==="chorus"?"Every doorstep grows a tiny bell. When the river rises, every household takes a turn. Nera goes home for tea. Twin Bloom grows a second ring of flowers and gathers sun charms within 9 m.":"You lift the clapper out of the bell. Nera walks the riverbank with her daughter, planting willows to hold the soil. The postbirds teach you to fly faster.");
-  const book=el("pages");
-  book.replaceChildren();
-  for(const line of lines){const p=document.createElement("p");p.textContent=line;book.append(p)}
-  book.prepend(book.children[Math.max(0,state.cleared||state.won&&!state.mail?lines.length-1:lines.indexOf(state.last))]);
-  el("choices").hidden=!state.cleared || !!state.ending;
-  el("replay").hidden=!state.ending;
-  el("heading").textContent=state.ending?el("goal").textContent:state.cleared?"Nera’s choice":"Letters from Cloudkeep";
-}
-function finishStory(ending){
-  state.ending=ending;
-  refresh();save();panel("book");
-  burst(pos.x,pos.y+1,pos.z,0xffdd78,64);
-}
-function stopTrial(){
-  trial=null;el("duel").hidden=true;orb.visible=false;
-  cd.q=cd.r=cd.e=0;
-}
-function nextBeat(){
-  const t=trial;
-  t.time=t.boss?3.6-t.step*.19:5;
-  t.left=t.time;
-  const k=t.code[t.step];
-  el("cue").textContent=(t.boss?"Counter ":"Echo ")+runes[k]+" ["+k.toUpperCase()+"]";
-  el("sequence").textContent=t.boss?"Ward "+(t.step+1)+" / 6   ·   "+"♥ ".repeat(t.hearts):t.code.split("").map((x,i)=>i<t.step?"✓":runes[x]).join(" → ");
-  orb.material.color.setHex(ink[k]);
-}
-function miss(){
-  if(--trial.hearts<=0){
-    stopTrial();toast("The spell scattered. Cast Bloom to retry.",3);return;
-  }
-  ripple(0xff7799);sound(230,.24,105);nextBeat();
-}
-function storyCast(key){
-  const p=destination();
-  if(!trial){
-    if(!p || key!=="q" || distance(p)>7)return false;
-    if(state.cleared){panel("book");return true}
-    const boss=p===keeper;
-    desiredYaw=atan2(p.x-pos.x,pos.z-p.z);tilt=fly ? .55 : .12;
-    trial={p,boss,step:0,code:boss?["qerreq","erqqre","reqeqr"][Math.floor(Math.random()*3)]:p.code,hearts:boss?3:1};
-    guideTo=dashTime=toastUntil=0;clearInput();
-    cd.q=cd.r=cd.e=0;el("duel").hidden=false;
-    nextBeat();return true;
-  }
-  const t=trial;
-  if(key!==t.code[t.step]){miss();return true}
-  sound(520,.24,910);ripple(ink[key]);
-  burst(pos.x,pos.y+1,pos.z,ink[key],24);
-  if(++t.step<t.code.length){nextBeat();return true}
-  stopTrial();
-  if(t.boss)state.cleared=true;
-  else {state.mail|=1<<posts.indexOf(t.p);state.last=t.p.letter;}
-  refresh();save();panel("book");return true;
-}
-function storyFrame(dt){
-  const night=state.won&&!state.ending;
-  sky.material.uniforms.dusk.value=night?1:0;
-  sun.intensity=night ? .78 : 2.15;
-  scene.fog.color.setHex(night?0xb399c8:0xb7e1fb);
-  flock.forEach(({body,wings,hoop},i)=>{
-    const p=posts[i],free=state.mail&(1<<i),a=now*1.55+i*2.094;
-    body.visible=state.won;hoop.visible=state.won&&!free;
-    if(!state.won)return;
-    const y=p.y+2+.28*sin(a*2);
-    if(free)body.position.set(pos.x+1.8*cos(a),pos.y+2.25+.3*sin(a*2),pos.z+1.8*sin(a));
-    else body.position.set(p.x,y,p.z);
-    body.rotation.y=free?-a:atan2(pos.x-p.x,pos.z-p.z);
-    wings[0].rotation.z=sin(now*10)*.62;wings[1].rotation.z=-wings[0].rotation.z;
-    hoop.rotation.y=a;hoop.position.y=y;
-  });
-  shade.visible=night&&state.mail===7&&!state.cleared;
-  shade.position.set(keeper.x,keeper.y+2+.3*sin(now*2),keeper.z);
-  shade.rotation.y=atan2(pos.x-keeper.x,pos.z-keeper.z);
-  orb.visible=!!trial;
-  if(!trial)return;
-  const t=trial;
-  if(distance(t.p)>10){stopTrial();toast("You left the circle.");return}
-  t.left-=dt;
-  const f=clamp(t.left/t.time);
-  el("deadline").style.transform="scaleX("+f+")";
-  orb.position.set(mix(pos.x,t.p.x,f),mix(pos.y+1,t.p.y+3,f)+sin(f*Math.PI),mix(pos.z,t.p.z,f));
-  orb.rotation.y=now*5;
-  if(t.left<=0)miss();
-}
-
 function refresh() {
   let n = bits(state.stones);
   el("goal").textContent = state.won
@@ -1865,7 +1762,7 @@ function refresh() {
   el("questType").textContent = state.won ? "Quest complete" : "Main quest";
   el("jumpName").textContent = state.won ? "Fly" : "Jump";
   el("found").textContent = bits(state.charms) + " / 6";
-  updateStory();
+  syncQuest();
   crown.visible = state.charms === 63;
   moons.forEach((m, i) => (m.visible = !(state.charms & (1 << i))));
   stones.forEach((s, i) => {
@@ -1879,7 +1776,6 @@ function refresh() {
 const dormant = new T.MeshLambertMaterial({ color: 0x706687 }),
   awake = new T.MeshBasicMaterial({ color: 0xfff7ab });
 stones.forEach((s) => (s.base = s.g.children[0].material));
-refresh();
 function toast(message, seconds = 2.4) {
   el("toast").textContent = message;
   toastUntil = now + seconds;
@@ -1936,18 +1832,12 @@ function cast(key) {
   if (paused || now < cd[key]) return;
   unlock();
   castTime = now;
-  if(storyCast(key))return;
+  if(magic(key))return;
   let target = nearest();
   if (key === "q") {
     cd.q = now + 1.1;
     ripple(0x7affba);
     flowers(pos.x, pos.z);
-    if(state.ending==="chorus"){
-      flowers(pos.x+2,pos.z+1);
-      moons.forEach((m,i)=>{
-        if(m.visible && distance(m.position)<=9) collectCharm(i);
-      });
-    }
     burst(pos.x, pos.y + 0.4, pos.z, 0x53ffd2, 32);
     sound(390, 0.53, 1350);
     if (!state.won && distance(target) <= 5 && abs(pos.y - target.y) < 6) {
@@ -1959,7 +1849,7 @@ function cast(key) {
         panel("win");
       } else {
         state.stones |= 1 << i;
-        state.last=memory[i];panel("book");
+        toast(target.name + " awakened! " + (state.stones === 7 ? "Head to the castle." : "✦"), 3);
       }
       refresh();
       save();
@@ -1970,6 +1860,7 @@ function cast(key) {
     dashTime = 0.31;
     dash.copy(moveAxes());
     if (!dash.lengthSq()) dash.set(sin(yaw), 0, -cos(yaw));
+    if(!battle&&!fly&&revealed===1&&clues[1].some(p=>distance(p)<1.65))dash.set(0,0,-1);
     vy = fly ? 0 : 4.25;
     burst(pos.x, pos.y + 1, pos.z, 0x55dbff, 19);
     sound(730, 0.38, 103);
@@ -1979,7 +1870,7 @@ function cast(key) {
       return;
     }
     cd.r = now + 1.35;
-    guideTo = now + 11;
+    guideTo = now + (cured(2)?18:11);
     desiredYaw = atan2(target.x - pos.x, pos.z - target.z);
     tilt = fly ? 0.47 : 0.14;
     sound(1180, 0.58, 740);
@@ -1988,7 +1879,7 @@ function cast(key) {
 }
 function jump() {
   if (paused) return;
-  if (state.won) {
+  if (state.won&&!battle) {
     fly = !fly;
     tilt = fly ? 0.46 : 0.16;
     vy = fly ? 6 : 0;
@@ -2000,6 +1891,7 @@ function jump() {
   }
 }
 function clearInput() {
+  held=false;shotStart=null;
   keys.clear();
   joy.x = joy.z = 0;
   el("stick").firstElementChild.style.transform = "none";
@@ -2011,21 +1903,23 @@ let dragId = null,
   lastY = 0;
 window.addEventListener("keydown", (e) => {
   let k = e.key.toLowerCase();
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || !el("welcome").hidden) return;
   if ([" ", "arrowup", "arrowdown", "arrowleft", "arrowright"].includes(k)) e.preventDefault();
   if (e.repeat) return;
   unlock();
-  if(k==="j"){panel(paused?"":"book");return}
+
+  if(k==="tab"&&!paused){e.preventDefault();panelToggle();return}
   if (k === "escape" || k === "h" || k === "m") {
     panel(paused ? "" : k === "m" ? "map" : "guide");
     return;
   }
   if (paused) return;
+  if(k==="f"){held=true;use();return}if(k==="j"){spark();return}
   keys.add(k);
   if (k === " ") jump();
   else if (k in cd) cast(k);
 });
-window.addEventListener("keyup", (e) => keys.delete(e.key.toLowerCase()));
+window.addEventListener("keyup",e=>{keys.delete(e.key.toLowerCase());if(e.code==="KeyF")held=false});
 window.addEventListener("blur", () => {
   clearInput();
   save();
@@ -2033,6 +1927,7 @@ window.addEventListener("blur", () => {
 window.addEventListener("pagehide", save);
 el("view").onpointerdown = (e) => {
   unlock();
+  shotStart={id:e.pointerId,t:performance.now(),x:e.clientX,y:e.clientY,d:0};
   dragId = e.pointerId;
   lastX = e.clientX;
   lastY = e.clientY;
@@ -2040,6 +1935,7 @@ el("view").onpointerdown = (e) => {
 };
 el("view").onpointermove = (e) => {
   if (dragId !== e.pointerId) return;
+  if(shotStart)shotStart.d=max(shotStart.d,hypot(e.clientX-shotStart.x,e.clientY-shotStart.y));
   desiredYaw = null;
   yaw += (e.clientX - lastX) * 0.006;
   tilt = clamp(tilt + (e.clientY - lastY) * 0.004, -0.07, 1.12);
@@ -2078,7 +1974,9 @@ el("jump").onpointerdown = () => {
 };
 const spells = [...document.querySelectorAll("[data-key]")];
 spells.forEach((b) => (b.onclick = () => cast(b.dataset.key)));
+function panelToggle(){if(paused)panel("");else journal()}
 function panel(name) {
+  el("exitFight").hidden=!battle;
   paused = name;
   clearInput();
   resetArmed = false;
@@ -2091,16 +1989,14 @@ function panel(name) {
   el("heading").textContent = { win: "The valley awakens", guide: "Field guide", map: "Map of Wispvale" }[
     name
   ];
-  for (let n of ["map", "guide", "win", "book"]) el(n + "Panel").hidden = n !== name;
-  if(name==="book")journal();
-  document.querySelector("#cover section").scrollTop=0;
+  for (let n of ["map", "guide", "win","story"]) el(n + "Panel").hidden = n !== name;
   el("swap").textContent = name === "map" ? "Field guide" : "Map";
   el("resume").textContent = name === "win" ? "Take flight" : "Resume";
   el("guideText").textContent = touch
     ? "Use the left stick to move, drag to look, tap ↑ to jump or fly. Tap a spell to cast it."
     : "WASD to move · Shift to run · Space to jump or fly · Drag or arrows to look · Scroll to zoom · M for map · H for help";
   el("flightHelp").textContent =
-    (touch ? "Tap ↑" : "Press Space") + " to fly or land. Follow Guide. Cast Bloom within 7 m of a bird, then match the spells shown.";
+    (touch ? "Tap ↑" : "Press Space") + " to fly or land. Land and use Guide to seek Iri.";
   el("bonus").textContent =
     "Sun charms found  " +
     bits(state.charms) +
@@ -2110,19 +2006,13 @@ function panel(name) {
       : "Collect all six to wear a crown of stars.");
   if (name === "map") drawMap(el("atlas"), false);
 }
-el("read").onclick=el("quest").onclick=()=>panel("book");
-el("quest").onkeydown=e=>{if(["Enter"," "].includes(e.key)){e.preventDefault();e.stopPropagation();panel("book")}};
-for(const route of ["chorus","quiet"])el(route).onclick=()=>finishStory(route);
-el("replay").onclick=()=>{
-  state.ending="";state.cleared=false;refresh();save();panel("");toast("Return to Briar Meadow. Your letters are safe.");
-};
 el("reset").onclick = () => {
   if (!resetArmed) {
     resetArmed = true;
     el("reset").textContent = "Erase progress and restart?";
     return;
   }
-  stopTrial();
+  battle=null;revealed=-1;previous="";
   state = { ...fresh(), muted: state.muted };
   pos.set(0, height(0, 26), 26);
   yaw = hero.rotation.y = 0;
@@ -2233,7 +2123,7 @@ function drawMap(canvas, mini) {
     ])
       label(t, x, z, 3.4, "#fff1c9");
   }
-  const dest=destination();if(dest)label("✦",dest.x,dest.z,r*5,"#ffffff");
+  const next=targetStory();if(next)label("✦",next.x,next.z,5*r,"white");
   c.translate(pos.x, pos.z);
   c.rotate(yaw);
   c.scale(r, r);
@@ -2249,18 +2139,6 @@ function drawMap(canvas, mini) {
   c.fill();
   c.restore();
 }
-function collectCharm(i){
-      state.charms |= 1 << i;
-      refresh();
-      save();
-      burst(pos.x, pos.y + 1, pos.z, 0xffdc55, 29);
-      sound(840, 0.38, 1710);
-      toast(
-        state.charms === 63
-          ? "✦  Crown of stars unlocked!"
-          : "Sun charm found  ·  " + bits(state.charms) + " / 6",
-      );
-}
 function physics(dt) {
   let turn = +keys.has("arrowright") - keys.has("arrowleft");
   if (turn) desiredYaw = null;
@@ -2273,10 +2151,10 @@ function physics(dt) {
   tilt = clamp(tilt + (+keys.has("arrowdown") - keys.has("arrowup")) * dt, -0.07, 1.12);
   let aim = moveAxes(),
     running = keys.has("shift") || hypot(joy.x, joy.z) > 0.79;
-  let speed = fly ? (state.ending==="quiet"?19:13) : running ? 9 : 5.7;
+  let speed = fly ? 13 : running ? 9 : 5.7;
   if (dashTime > 0) {
     aim.copy(dash);
-    speed = 25;
+    speed = 25 + (!battle&&cured(0)&&abs(pos.z-river(pos.x))<4?6.45:0);
     dashTime -= dt;
   }
   if (aim.lengthSq()) {
@@ -2284,8 +2162,10 @@ function physics(dt) {
     hero.rotation.y += atan2(sin(a), cos(a)) * (1 - exp(-dt * 16));
     walkPhase += dt * speed * 1.72;
   } else walkPhase = mix(walkPhase, Math.round(walkPhase / PI) * PI, 1 - exp(-dt * 14));
+  const oldX=pos.x,oldZ=pos.z;
   pos.addScaledVector(aim, speed * dt);
   for (let b of blocks) {
+    if(battle?.id===3&&distance(gate)<14)continue;
     let x = pos.x - b.x,
       z = pos.z - b.z,
       d = hypot(x, z),
@@ -2295,6 +2175,7 @@ function physics(dt) {
       pos.z += (z * (r - d)) / (d || 1);
     }
   }
+  if(dashTime>0)crossing(oldX,oldZ);
   let edge = hypot(pos.x, pos.z);
   if (edge > 66) {
     pos.x *= 66 / edge;
@@ -2318,7 +2199,16 @@ function physics(dt) {
   }
   moons.forEach((m, i) => {
     if (m.visible && hypot(m.position.x - pos.x, m.position.z - pos.z) < 1.85) {
-      collectCharm(i);
+      state.charms |= 1 << i;
+      refresh();
+      save();
+      burst(pos.x, pos.y + 1, pos.z, 0xffdc55, 29);
+      sound(840, 0.38, 1710);
+      toast(
+        state.charms === 63
+          ? "✦  Crown of stars unlocked!"
+          : "Sun charm found  ·  " + bits(state.charms) + " / 6",
+      );
     }
   });
 }
@@ -2329,6 +2219,7 @@ function cameraUpdate() {
   for (let b of blocks) {
     let v = V(b.x - focus.x, 0, b.z - focus.z),
       dot = (v.x * dir.x + v.z * dir.z) / cos(tilt) ** 2;
+    if (battle?.id===3)continue;
     if (dot < 0.55 || dot > len + b.r + 1 || b.h === 0) continue;
     if (
       hypot(v.x - dot * dir.x, v.z - dot * dir.z) < max(b.r, b.h * 0.22) + 0.38 &&
@@ -2405,7 +2296,7 @@ function effects(dt) {
   });
   const marker = el("marker");
   marker.hidden = true;
-  if (target && (!state.won || destination() || guideTo > now) && d > 4) {
+  if (target && !battle && (!state.won || targetStory() || guideTo > now) && d > 4) {
     let v = V(target.x, target.y + (state.won ? 2.45 : 4.56), target.z).project(camera);
     if (v.z < 1 && v.z > 0 && abs(v.x) < 0.93 && v.y < 0.88 && v.y > -0.68) {
       marker.hidden = false;
@@ -2415,9 +2306,8 @@ function effects(dt) {
       el("meters").textContent = Math.round(d) + " m";
     }
   }
-  if(trial)el("toast").classList.remove("on");
-  else if (now > toastUntil) {
-    if (d<=7 && destination()){el("toast").textContent="Bloom · "+target.name;el("toast").classList.add("on")} else if (d <= 5 && !state.won) {
+  if (now > toastUntil) {
+    if (d <= 5 && !state.won) {
       el("toast").textContent = (touch ? "Tap Bloom" : "Q  ·  Bloom") + "  —  " + target.name;
       el("toast").classList.add("on");
     } else if (hypot(pos.x, pos.z) > 65) {
@@ -2460,6 +2350,9 @@ function resize() {
 }
 resize();
 window.addEventListener("resize", resize);
+</script><script src="morning.js"></script><script>
+refresh();save();cameraUpdate();worldFrame();paused="welcome";
+document.addEventListener("visibilitychange",()=>{prev=performance.now();clearInput()});
 let prev = performance.now(),
   lastSave = 0,
   lastMap = -1;
@@ -2468,6 +2361,9 @@ function loop(stamp) {
   const dt = clamp((stamp - prev) * 0.001, 0, 0.09);
   prev = stamp;
   if (document.hidden) return;
+  if(paused==="welcome"&&!state.still){
+    yaw=state.a+.12*sin(stamp*.00019);cameraUpdate();renderer.render(scene,camera);return;
+  }
   if (paused) {
     if (redraw) {
       renderer.render(scene, camera);
@@ -2477,10 +2373,13 @@ function loop(stamp) {
   }
   redraw = false;
   now += dt;
-  for (let i = 0, n = max(1, Math.ceil(dt * 75)); i < n; i++) physics(dt / n);
+  for (let i = 0, n = max(1, Math.ceil(dt * 75)); i < n; i++){physics(dt/n);if(battle)fightTick(dt/n);if(paused)break}
+  if(!paused&&state.won&&!state.invited&&!fly&&pos.y<=height(pos.x,pos.z)+.1){
+    state.invited=true;record();toast("A bronze feather falls · Follow Guide to Iri",5);
+  }
+  worldFrame();
   animateWitch(now, walkPhase, pos.y > height(pos.x, pos.z) + 0.1, clamp(1 - (now - castTime) * 1.9), fly);
   cameraUpdate();
-  storyFrame(dt);
   effects(dt);
   if (now - lastMap > 0.07) {
     drawMap(el("mini"), true);
@@ -2493,7 +2392,6 @@ function loop(stamp) {
   renderer.render(scene, camera);
 }
 loop(prev);
-if(state.cleared&&!state.ending)panel("book");else if(!state.won&&!state.stones)toast("Find Nera · Tap the quest to read her story",6);
 el("load").hidden = true;
 
 </script>

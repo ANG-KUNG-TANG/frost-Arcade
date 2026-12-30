@@ -21,6 +21,11 @@ def check_library(browser, url):
     page.on("pageerror", lambda err: errors.append(str(err)))
     page.goto(url, wait_until="domcontentloaded")
     assert page.locator("#wispvale").get_attribute("href") == "wispvale.html"
+    page.click("#next")
+    assert page.inner_text("h1") == "Frost Arcade"
+    page.click("#prev")
+    assert page.inner_text("h1") == "Wispvale"
+    assert page.locator("#play").get_attribute("href").endswith("wispvale.html")
     # Test the player independently of the external campaign server.
     campaign = "https://golden-empire-strategy.vercel.app/"
     page.route(campaign, lambda route: route.fulfill(content_type="text/html", body="<main>Campaign</main>"))
@@ -97,8 +102,14 @@ def check_touch(browser, url):
     page.goto(url,wait_until="domcontentloaded")
     assert page.locator("#wispvale").get_attribute("href") == "wispvale.html"
     page.click("#arcade")
+    page.wait_for_url("**/arcade.html", wait_until="domcontentloaded")
+    page.locator(".launch").first.wait_for()
+    page.evaluate("document.fonts.ready")
     for width in (320,390,768):
         page.set_viewport_size({"width":width,"height":844})
+        # Chromium may deliver the mobile viewport resize on the following frame.
+        page.wait_for_function("""w => matchMedia('(width: '+w+'px)').matches &&
+            document.body.scrollWidth <= w""", arg=width, timeout=3000)
         assert page.evaluate("document.body.scrollWidth") <= width
     page.set_viewport_size({"width":390,"height":844})
     page.locator(".launch").nth(5).tap()
