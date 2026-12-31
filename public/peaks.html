@@ -57,12 +57,46 @@ dialog button:first-child{background:#ffdc94;color:#161a30}
 [hidden]{display:none!important}
 @media(pointer:coarse),(max-width:820px){#pad{display:grid;flex-shrink:0}#keys{display:none}#ui{padding:9px}#info{max-width:58vw;font-size:12px}h2{font-size:17px}.pane,button,a{padding:8px 10px}header .row{justify-content:end;max-width:38vw}#bar{max-width:260px;justify-content:end;gap:5px}#bar button{font-size:12px;min-width:55px;padding:9px 8px}#bearing{top:26%;font-size:12px}#talk{bottom:25%}#note{bottom:38%}}
 @media(max-height:500px){#bearing{top:5%;max-width:32vw}#info{max-width:32vw}#bar{max-width:320px}#talk{bottom:32%}}
+#skills,#vitals{display:none}
+.duel #bar,.duel #bearing,.duel #keys,.duel #goal,.duel #duels{display:none}
+.duel #talk{right:16px;bottom:122px;font-size:12px;background:#14162bc9;color:white}
+.duel #note{bottom:24%;font-size:13px}
+.duel #vitals{display:block;position:absolute;align-self:center;top:18px;width:min(36vw,420px);text-align:center;color:#fff3d8;background:#110e28cf;border:1px solid #ffdf9a77;border-radius:16px;padding:10px 15px;font:18px Georgia}
+#vitals div{margin-top:7px;background:#64658755;border-radius:6px;overflow:hidden}
+#vitals i{display:block;transition:width .16s}
+#life{height:7px;background:linear-gradient(90deg,#d83969,#ffad70)}
+#power{height:4px;background:#83faff}
+.duel #skills{display:flex;gap:6px;position:absolute;bottom:16px;left:50%;transform:translateX(-50%)}
+#skills button{position:relative;display:grid;place-items:center;color:var(--t);border:1px solid var(--t);width:74px;padding:6px 0 9px;background:radial-gradient(ellipse at bottom,#34385b,#110f23);box-shadow:0 3px 14px #12122585}
+#skills small{position:absolute;left:7px;top:5px;color:white;font-size:11px}
+#skills i{font:30px Georgia;text-shadow:0 0 14px currentColor}
+#skills span{font-size:12px;color:white}
+#skills strong{position:absolute;font-size:15px;color:white;text-shadow:0 1px 4px black}
+#skills .waiting i{opacity:.22}
+#skills button:active{transform:translateY(3px)}
+@media(max-width:960px),(pointer:coarse){
+.duel #skills{left:auto;right:8px;transform:none;display:grid;grid-template-columns:repeat(5, min(12vw,59px));gap:4px;bottom:8px}
+#skills button{width:100%;padding:4px 0}#skills i{font-size:22px}#skills span{font-size:10px}#skills small{left:3px;top:2px;font-size:9px}
+.duel #talk{bottom:130px;right:8px}
+.duel #vitals{font-size:14px;padding:6px;top:8px}
+.duel #note{bottom:38%}
+}
+@media(max-width:660px){
+.duel #vitals{top:124px;width:72vw}
+.duel #skills{grid-template-columns:repeat(3,min(17vw,60px))}
+.duel #talk{bottom:190px}
+.duel #note{bottom:42%}
+}
+@media(max-width:660px){.duel #note{bottom:29%;font-size:11px;padding:4px 9px}}
+.duel #note{top:98px;bottom:auto;font-size:12px;padding:5px 10px}
+@media(max-width:660px){.duel #note{top:184px;font-size:11px}}
+@media(max-height:500px){.duel #note{top:76px}.duel #vitals{top:8px}.duel #skills{grid-template-columns:repeat(5,50px)}}
 </style></head><body>
 <canvas id="view"></canvas>
 <div id="ui">
 <header><div class="pane" id="info"><small id="height"></small><h2 id="zone"></h2><div id="goal"></div><div id="hp"></div></div>
-<div class="row"><a href="wispvale.html">← Vale</a><button id="map">Map</button><button id="help">?</button><button id="expand"></button></div></header>
-<div id="bearing"></div><button id="talk" hidden></button><div id="note" hidden></div>
+<div class="row"><a href="wispvale.html">← Vale</a><button id="duels">Battle</button><button id="map">Map</button><button id="help">?</button><button id="expand"></button></div></header>
+<div id="vitals"><span id="foe"></span><div><i id="life"></i></div><div><i id="power"></i></div></div><div id="skills"></div><div id="bearing"></div><button id="talk" hidden></button><div id="note" hidden></div>
 <footer><div class="pane" id="keys">WASD · Move &nbsp; Shift · Run<br>Drag · Look &nbsp; M · Map</div><div id="pad"><div id="nub"></div></div>
 <div class="row" id="bar"><button data-code="KeyJ">Bolt<b>J</b></button><button data-code="KeyQ">Ward<b>Q</b></button><button data-code="KeyE">Dash<b>E</b></button><button data-code="KeyR">Guide<b>R</b></button><button data-code="Space">Climb<b>Space</b></button></div></footer>
 </div>
